@@ -1,0 +1,72 @@
+.cosmere-points {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.cosmere-subhead {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cosmere-note {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.cosmere-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.cosmere-readout div {
+  padding: 0.5rem 0.75rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+
+.cosmere-readout dt {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.cosmere-readout dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cosmere-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cosmere-skill .number-stepper {
+  flex: 1;
+}
+
+.cosmere-modifier {
+  min-width: 2.25rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.cosmere-granted {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.cosmere-rolled {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
