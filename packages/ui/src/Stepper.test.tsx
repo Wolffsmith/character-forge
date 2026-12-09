@@ -11,12 +11,17 @@ function twoSteps(firstError: string | null): Step[] {
 }
 
 describe('Stepper', () => {
-  it('blocks Next and shows the error while a step is invalid', () => {
+  it('blocks Next and links the reason to it while a step is invalid', async () => {
+    const user = userEvent.setup()
     render(<Stepper steps={twoSteps('Pick a class')} onFinish={vi.fn()} onCancel={vi.fn()} />)
 
-    const next = screen.getByRole('button', { name: 'Next' }) as HTMLButtonElement
-    expect(next.disabled).toBe(true)
-    expect(screen.getByText('Pick a class')).toBeTruthy()
+    const next = screen.getByRole('button', { name: 'Next' })
+    expect(next.getAttribute('aria-disabled')).toBe('true')
+    expect(next.getAttribute('aria-describedby')).toBe(screen.getByText('Pick a class').id)
+
+    await user.click(next)
+
+    expect(screen.getByRole('heading', { name: 'Class' })).toBeDefined()
   })
 
   it('moves to the next step when there is no error', async () => {
@@ -25,7 +30,16 @@ describe('Stepper', () => {
 
     await user.click(screen.getByRole('button', { name: 'Next' }))
 
-    expect(screen.getByRole('heading', { name: 'Name' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Name' })).toBeDefined()
+  })
+
+  it('moves focus to the new step heading', async () => {
+    const user = userEvent.setup()
+    render(<Stepper steps={twoSteps(null)} onFinish={vi.fn()} onCancel={vi.fn()} />)
+
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Name' }))
   })
 
   it('offers Back only after the first step', async () => {
@@ -37,7 +51,7 @@ describe('Stepper', () => {
     await user.click(screen.getByRole('button', { name: 'Next' }))
     await user.click(screen.getByRole('button', { name: 'Back' }))
 
-    expect(screen.getByRole('heading', { name: 'Class' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Class' })).toBeDefined()
   })
 
   it('shows the finish label on the last step and calls onFinish once', async () => {
@@ -46,7 +60,9 @@ describe('Stepper', () => {
     render(<Stepper steps={twoSteps(null)} onFinish={onFinish} onCancel={vi.fn()} finishLabel="Create character" />)
 
     await user.click(screen.getByRole('button', { name: 'Next' }))
-    await user.click(screen.getByRole('button', { name: 'Create character' }))
+    const finish = screen.getByRole('button', { name: 'Create character' })
+    await user.click(finish)
+    await user.click(finish)
 
     expect(onFinish).toHaveBeenCalledTimes(1)
   })

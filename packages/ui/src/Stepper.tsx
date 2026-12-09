@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Button } from './Button'
 
 export type Step = {
@@ -17,31 +17,56 @@ type StepperProps = {
 
 export function Stepper({ steps, onFinish, onCancel, finishLabel = 'Finish' }: StepperProps) {
   const [index, setIndex] = useState(0)
+  const [finished, setFinished] = useState(false)
+  const errorId = useId()
+  const heading = useRef<HTMLHeadingElement>(null)
+  const shown = useRef(index)
 
-  if (steps.length === 0) return null
+  useEffect(() => {
+    if (shown.current === index) return
+    shown.current = index
+    heading.current?.focus()
+  }, [index])
 
-  const current = Math.min(index, steps.length - 1)
-  const step = steps[current]
-  const isFirst = current === 0
-  const isLast = current === steps.length - 1
-  const progress = ((current + 1) / steps.length) * 100
+  const step = steps[index]
+  const isFirst = index === 0
+  const isLast = index === steps.length - 1
+  const blocked = step.error !== null
+  const progress = ((index + 1) / steps.length) * 100
+
+  function goTo(next: number) {
+    setFinished(false)
+    setIndex(next)
+  }
+
+  function advance() {
+    if (blocked) return
+    if (isLast) {
+      setFinished(true)
+      onFinish()
+    } else {
+      goTo(index + 1)
+    }
+  }
 
   return (
     <section className="stepper">
       <header className="stepper-header">
         <p className="stepper-count">
-          Step {current + 1} of {steps.length}
+          Step {index + 1} of {steps.length}
         </p>
         <div className="stepper-bar" aria-hidden="true">
           <div className="stepper-bar-fill" style={{ width: `${progress}%` }} />
         </div>
-        <h2 className="stepper-title">{step.title}</h2>
+        <h2 className="stepper-title" ref={heading} tabIndex={-1}>
+          {step.title}
+        </h2>
       </header>
       <div className="stepper-body" key={step.id}>
         {step.content}
       </div>
-      {step.error !== null && (
-        <p className="stepper-error" role="status">
+      {blocked && (
+        <p className="stepper-error" id={errorId}>
           {step.error}
         </p>
       )}
@@ -51,11 +76,16 @@ export function Stepper({ steps, onFinish, onCancel, finishLabel = 'Finish' }: S
         </Button>
         <span className="stepper-spacer" />
         {!isFirst && (
-          <Button variant="ghost" onClick={() => setIndex(current - 1)}>
+          <Button variant="ghost" onClick={() => goTo(index - 1)}>
             Back
           </Button>
         )}
-        <Button disabled={step.error !== null} onClick={() => (isLast ? onFinish() : setIndex(current + 1))}>
+        <Button
+          aria-disabled={blocked || undefined}
+          aria-describedby={blocked ? errorId : undefined}
+          disabled={isLast && finished}
+          onClick={advance}
+        >
           {isLast ? finishLabel : 'Next'}
         </Button>
       </footer>

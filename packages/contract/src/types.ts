@@ -1,4 +1,4 @@
-export type SystemId = 'dnd' | 'cosmere' | 'mausritter'
+import type { SystemId } from './systems'
 
 export type SheetRow = { label: string; value: string }
 

@@ -1,10 +1,5 @@
-import type { Character, SystemId } from '@forge/contract'
-
-const SYSTEM_NAMES: Record<SystemId, string> = {
-  dnd: 'Dungeons & Dragons',
-  cosmere: 'Cosmere RPG',
-  mausritter: 'Mausritter',
-}
+import { SYSTEM_NAMES, type Character } from '@forge/contract'
+import { SheetSection } from './SheetSection'
 
 function formatDate(iso: string): string {
   const date = new Date(iso)
@@ -24,17 +19,7 @@ export function Sheet({ character }: { character: Character }) {
         </p>
       </header>
       {character.sections.map((section) => (
-        <section className="sheet-section" key={section.title}>
-          <h3 className="sheet-section-title">{section.title}</h3>
-          <dl className="sheet-rows">
-            {section.rows.map((row, index) => (
-              <div className="sheet-row" key={`${row.label}-${index}`}>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <SheetSection key={section.title} section={section} />
       ))}
     </article>
   )

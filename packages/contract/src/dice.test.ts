@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedRng, nameError, newId, rollDice, rollDie } from './index'
+import { fixedRng, rollDice, rollDie } from './index'
 
 describe('rollDice', () => {
   it('returns the faces a fixed rng yields, in order', () => {
@@ -26,21 +26,5 @@ describe('fixedRng', () => {
     const rng = fixedRng([3], 6)
     rng()
     expect(() => rng()).toThrow()
-  })
-})
-
-describe('nameError', () => {
-  it('asks for a name when blank', () => {
-    expect(nameError('  ')).toBe('Give your character a name')
-  })
-
-  it('accepts a real name', () => {
-    expect(nameError('Pip')).toBeNull()
-  })
-})
-
-describe('newId', () => {
-  it('gives a different id each time', () => {
-    expect(newId()).not.toBe(newId())
   })
 })

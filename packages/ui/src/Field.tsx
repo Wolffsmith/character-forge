@@ -8,7 +8,7 @@ type FieldProps = {
 
 const NATIVE_CONTROLS = ['input', 'select', 'textarea']
 
-type ControlProps = { id?: string }
+type ControlProps = { id?: string; 'aria-describedby'?: string }
 
 function isNativeControl(node: ReactNode): node is ReactElement<ControlProps> {
   return isValidElement(node) && typeof node.type === 'string' && NATIVE_CONTROLS.includes(node.type)
@@ -33,7 +33,7 @@ export function Field({ label, hint, children }: FieldProps) {
           {label}
         </label>
         {hintText}
-        {cloneElement(children, { id: controlId })}
+        {cloneElement(children, { id: controlId, ...(hint && { 'aria-describedby': hintId }) })}
       </div>
     )
   }
