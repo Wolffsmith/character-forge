@@ -38,8 +38,11 @@ export function kitError(s: State): string | null {
     return `Choose ${kit.weaponPicks} weapon${kit.weaponPicks === 1 ? '' : 's'}`
   }
   if (kit.marks && s.marks[kit.id] === undefined) return 'Roll your starting marks'
-  if (kitExpertiseClash(s) && s.kitExpertise.trim() === '') {
-    return `You already know ${kit.expertise}; name another expertise`
+  if (kitExpertiseClash(s)) {
+    const extra = s.kitExpertise.trim().toLowerCase()
+    if (extra === '') return `You already know ${kit.expertise}; name another expertise`
+    const known = [...s.cultures, ...chosenExpertises(s)].map((e) => e.toLowerCase())
+    if (known.includes(extra)) return 'Each expertise can be taken only once'
   }
   return null
 }
