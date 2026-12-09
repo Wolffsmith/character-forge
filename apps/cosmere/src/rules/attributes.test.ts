@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Attrs } from '../data/attributes'
-import { attributeError, derive, expertiseSlots } from './attributes'
+import { attributeError, derive } from './attributes'
 
 const base: Attrs = { str: 0, spd: 3, int: 2, wil: 3, awa: 3, pre: 1 }
 
@@ -35,22 +35,15 @@ describe('derive', () => {
     expect(derive(attrs({ wil: 2 })).focus).toBe(4)
   })
 
-  it('adds strength and speed to 10 for the physical defence', () => {
+  it('adds strength and speed to 10 for the physical defense', () => {
     expect(derive(attrs({ str: 2, spd: 3 })).physical).toBe(15)
   })
 
-  it('adds intellect and willpower to 10 for the cognitive defence', () => {
+  it('adds intellect and willpower to 10 for the cognitive defense', () => {
     expect(derive(attrs({ int: 2, wil: 2 })).cognitive).toBe(14)
   })
 
-  it('adds awareness and presence to 10 for the spiritual defence', () => {
+  it('adds awareness and presence to 10 for the spiritual defense', () => {
     expect(derive(attrs({ awa: 3, pre: 0 })).spiritual).toBe(13)
-  })
-})
-
-describe('expertiseSlots', () => {
-  it('equals intellect', () => {
-    expect(expertiseSlots(attrs({ int: 3 }))).toBe(3)
-    expect(expertiseSlots(attrs({ int: 0 }))).toBe(0)
   })
 })

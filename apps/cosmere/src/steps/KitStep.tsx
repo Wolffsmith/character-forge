@@ -12,6 +12,7 @@ const kitOptions = KITS.map((kit) => ({
 
 export function KitStep({ state, dispatch }: StepProps) {
   const kit = state.kit ? kitById(state.kit) : null
+  const marks = kit ? state.marks[kit.id] : undefined
 
   function rollMarks() {
     if (!kit?.marks) return
@@ -55,10 +56,10 @@ export function KitStep({ state, dispatch }: StepProps) {
 
           {kit.marks && (
             <Field label="Starting marks" hint={`Roll ${diceLabel(kit.marks)}. You roll once per kit.`}>
-              {state.marks === null ? (
+              {marks === undefined ? (
                 <Button onClick={rollMarks}>Roll {diceLabel(kit.marks)}</Button>
               ) : (
-                <p className="cosmere-rolled">{state.marks} marks</p>
+                <p className="cosmere-rolled">{marks} marks</p>
               )}
             </Field>
           )}

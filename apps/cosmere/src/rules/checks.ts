@@ -2,7 +2,7 @@ import { nameError } from '@forge/contract'
 import { kitById } from '../data/kits'
 import { pathById } from '../data/paths'
 import type { State } from '../state'
-import { attributeError } from './attributes'
+import { chosenExpertises } from './expertises'
 import { kitExpertiseClash } from './kit'
 import { skillError } from './skills'
 
@@ -16,13 +16,8 @@ export function pathError(s: State): string | null {
   return s.path ? null : 'Choose a starting path'
 }
 
-export function attributesError(s: State): string | null {
-  return attributeError(s.attrs)
-}
-
 export function expertiseError(s: State): string | null {
-  const named = s.expertises.map((e) => e.trim().toLowerCase()).filter(Boolean)
-  const known = [...s.cultures.map((c) => c.toLowerCase()), ...named]
+  const known = [...s.cultures, ...chosenExpertises(s)].map((e) => e.toLowerCase())
   return new Set(known).size === known.length ? null : 'Each expertise can be taken only once'
 }
 
@@ -42,7 +37,7 @@ export function kitError(s: State): string | null {
   if (s.weapons.length !== kit.weaponPicks) {
     return `Choose ${kit.weaponPicks} weapon${kit.weaponPicks === 1 ? '' : 's'}`
   }
-  if (kit.marks && s.marks === null) return 'Roll your starting marks'
+  if (kit.marks && s.marks[kit.id] === undefined) return 'Roll your starting marks'
   if (kitExpertiseClash(s) && s.kitExpertise.trim() === '') {
     return `You already know ${kit.expertise}; name another expertise`
   }

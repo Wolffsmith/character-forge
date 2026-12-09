@@ -1,22 +1,16 @@
-import { newId, type Character, type SheetRow, type SheetSection } from '@forge/contract'
+import { newId, signed, type Character, type SheetRow, type SheetSection } from '@forge/contract'
 import { ATTRIBUTES, attributeShort } from './data/attributes'
 import { kitById } from './data/kits'
-import { ANCESTRIES, CHANGE_FORM, formsTalentById } from './data/origins'
+import { ancestryById, CHANGE_FORM, formsTalentById } from './data/origins'
 import { PATHS, pathById } from './data/paths'
 import { SKILL_GROUPS } from './data/skills'
 import { derive } from './rules/attributes'
+import { chosenExpertises } from './rules/expertises'
 import { kitExpertiseName } from './rules/kit'
-import { skillModifier } from './rules/skills'
 import { liftingKg, movementM, recoveryDie, sensesM } from './rules/tables'
 import type { State } from './state'
 
 const row = (label: string, value: string): SheetRow => ({ label, value })
-
-const signed = (n: number) => (n < 0 ? `${n}` : `+${n}`)
-
-function nonBlank(items: string[]): string[] {
-  return items.map((item) => item.trim()).filter(Boolean)
-}
 
 function origins(s: State, ancestry: string): SheetSection {
   return {
@@ -44,14 +38,14 @@ function attributes(s: State): SheetSection {
   }
 }
 
-function defences(s: State, deflect: number): SheetSection {
+function defenses(s: State, deflect: number): SheetSection {
   const d = derive(s.attrs)
   return {
-    title: 'Defences and resources',
+    title: 'Defenses and resources',
     rows: [
-      row('Physical defence', String(d.physical)),
-      row('Cognitive defence', String(d.cognitive)),
-      row('Spiritual defence', String(d.spiritual)),
+      row('Physical defense', String(d.physical)),
+      row('Cognitive defense', String(d.cognitive)),
+      row('Spiritual defense', String(d.spiritual)),
       row('Deflect', String(deflect)),
       row('Health', String(d.health)),
       row('Focus', String(d.focus)),
@@ -63,7 +57,7 @@ function defences(s: State, deflect: number): SheetSection {
 function skills(s: State): SheetSection {
   const rows = SKILL_GROUPS.flatMap((group) => group.skills).map((skill) => {
     const ranks = s.ranks[skill.id] ?? 0
-    const modifier = signed(skillModifier(ranks, s.attrs[skill.attr]))
+    const modifier = signed(ranks + s.attrs[skill.attr])
     const detail = ranks > 0 ? ` (${ranks} ${ranks === 1 ? 'rank' : 'ranks'})` : ''
     return row(`${skill.name} (${attributeShort(skill.attr)})`, modifier + detail)
   })
@@ -76,8 +70,7 @@ function talentRows(s: State): SheetRow[] {
 
   if (s.ancestry === 'singer') {
     rows.push(row('Ancestry talent', CHANGE_FORM))
-    const forms = s.talent ? formsTalentById(s.talent) : undefined
-    if (forms) rows.push(row('Starting forms talent', forms.name))
+    if (s.talent) rows.push(row('Starting forms talent', formsTalentById(s.talent).name))
   } else {
     const other = PATHS.find((p) => p.id === s.talent)
     if (other) rows.push(row('Second key talent', `${other.keyTalent} (${other.name})`))
@@ -86,7 +79,7 @@ function talentRows(s: State): SheetRow[] {
 }
 
 function expertiseRows(s: State): SheetRow[] {
-  const chosen = nonBlank(s.expertises)
+  const chosen = chosenExpertises(s)
   const fromKit = kitExpertiseName(s)
   const rows = [row('Cultural expertises', s.cultures.join(', '))]
   if (chosen.length > 0) rows.push(row('Expertises', chosen.join(', ')))
@@ -99,16 +92,20 @@ function equipment(s: State): SheetSection {
   const rows = [row('Kit', kit?.name ?? '')]
   if (kit) {
     if (s.weapons.length > 0) rows.push(row('Weapons', s.weapons.join(', ')))
-    rows.push(row('Armour', kit.armor ? `${kit.armor} (deflect ${kit.deflect})` : 'None'))
+    rows.push(row('Armor', kit.armor ? `${kit.armor} (deflect ${kit.deflect})` : 'None'))
     rows.push(row('Gear', kit.gear.join(', ')))
-    if (kit.marks && s.marks !== null) rows.push(row('Marks', String(s.marks)))
+    const marks = s.marks[kit.id]
+    if (kit.marks && marks !== undefined) rows.push(row('Marks', String(marks)))
     if (kit.connection) rows.push(row('Connection', kit.connection))
   }
   return { title: 'Equipment', rows }
 }
 
 function story(s: State): SheetSection {
-  const goals = nonBlank(s.goals.split('\n'))
+  const goals = s.goals
+    .split('\n')
+    .map((goal) => goal.trim())
+    .filter(Boolean)
   return {
     title: 'Story',
     rows: [
@@ -122,7 +119,7 @@ function story(s: State): SheetSection {
 export function toCharacter(s: State): Character {
   if (!s.ancestry || !s.path || !s.kit) throw new Error('The character is not finished')
 
-  const ancestry = ANCESTRIES.find((a) => a.id === s.ancestry)?.name ?? ''
+  const ancestry = ancestryById(s.ancestry).name
   const kit = kitById(s.kit)
 
   return {
@@ -133,7 +130,7 @@ export function toCharacter(s: State): Character {
     sections: [
       origins(s, ancestry),
       attributes(s),
-      defences(s, kit.deflect),
+      defenses(s, kit.deflect),
       skills(s),
       { title: 'Talents and expertises', rows: [...talentRows(s), ...expertiseRows(s)] },
       equipment(s),

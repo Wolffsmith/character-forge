@@ -2,7 +2,6 @@ import { NO_ATTRIBUTES, type AttrId, type Attrs } from './data/attributes'
 import type { KitId } from './data/kits'
 import { CULTURES_PER_CHARACTER, LISTENER, type AncestryId } from './data/origins'
 import { pathById, type PathId } from './data/paths'
-import { expertiseSlots } from './rules/attributes'
 import { RANK_MAX } from './rules/skills'
 
 export type State = {
@@ -16,7 +15,8 @@ export type State = {
   talent: string | null
   kit: KitId | null
   weapons: string[]
-  marks: number | null
+  // Rolled once per kit, so switching kits and back keeps the roll.
+  marks: Partial<Record<KitId, number>>
   kitExpertise: string
   purpose: string
   obstacle: string
@@ -50,7 +50,7 @@ export const initialState: State = {
   talent: null,
   kit: null,
   weapons: [],
-  marks: null,
+  marks: {},
   kitExpertise: '',
   purpose: '',
   obstacle: '',
@@ -95,10 +95,8 @@ export function reducer(state: State, action: Action): State {
     case 'path':
       return changePath(state, action.path)
 
-    case 'attribute': {
-      const attrs = { ...state.attrs, [action.id]: action.value }
-      return { ...state, attrs, expertises: state.expertises.slice(0, expertiseSlots(attrs)) }
-    }
+    case 'attribute':
+      return { ...state, attrs: { ...state.attrs, [action.id]: action.value } }
 
     case 'rank':
       return { ...state, ranks: { ...state.ranks, [action.skill]: action.value } }
@@ -107,7 +105,7 @@ export function reducer(state: State, action: Action): State {
       const expertises = [...state.expertises]
       while (expertises.length < action.index) expertises.push('')
       expertises[action.index] = action.value
-      return { ...state, expertises: expertises.slice(0, expertiseSlots(state.attrs)) }
+      return { ...state, expertises }
     }
 
     case 'talent':
@@ -115,13 +113,14 @@ export function reducer(state: State, action: Action): State {
 
     case 'kit':
       if (state.kit === action.kit) return state
-      return { ...state, kit: action.kit, weapons: [], marks: null, kitExpertise: '' }
+      return { ...state, kit: action.kit, weapons: [], kitExpertise: '' }
 
     case 'weapons':
       return { ...state, weapons: action.weapons }
 
     case 'marks':
-      return { ...state, marks: action.marks }
+      if (!state.kit) return state
+      return { ...state, marks: { ...state.marks, [state.kit]: action.marks } }
 
     case 'kitExpertise':
       return { ...state, kitExpertise: action.value }

@@ -51,9 +51,9 @@ export function AttributesStep({ state, dispatch }: StepProps) {
         items={[
           ['Health', d.health],
           ['Focus', d.focus],
-          ['Physical defence', d.physical],
-          ['Cognitive defence', d.cognitive],
-          ['Spiritual defence', d.spiritual],
+          ['Physical defense', d.physical],
+          ['Cognitive defense', d.cognitive],
+          ['Spiritual defense', d.spiritual],
         ]}
       />
     </>

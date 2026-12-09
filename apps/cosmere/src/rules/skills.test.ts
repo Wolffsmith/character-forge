@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { skillError, skillModifier } from './skills'
-
-describe('skillModifier', () => {
-  it('adds ranks and the attribute', () => {
-    expect(skillModifier(2, 3)).toBe(5)
-    expect(skillModifier(0, 2)).toBe(2)
-  })
-})
+import { skillError } from './skills'
 
 describe('skillError', () => {
   const valid = { insight: 1, stealth: 2, lore: 1, survival: 1 }

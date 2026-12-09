@@ -27,10 +27,6 @@ export function attributePointsLeft(a: Attrs): number {
   return ATTRIBUTE_POINTS - Object.values(a).reduce((sum, v) => sum + v, 0)
 }
 
-export function expertiseSlots(a: Attrs): number {
-  return a.int
-}
-
 export function derive(a: Attrs): Derived {
   return {
     health: 10 + a.str,

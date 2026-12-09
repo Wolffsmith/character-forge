@@ -53,7 +53,7 @@ describe('choosing a path', () => {
 })
 
 describe('changing attributes', () => {
-  it('trims extra expertises to the new slot count when intellect drops', () => {
+  it('keeps the typed expertises when intellect drops', () => {
     const start = from({
       attrs: { str: 0, spd: 2, int: 3, wil: 2, awa: 3, pre: 2 },
       expertises: ['Engineering', 'History', 'Religion'],
@@ -61,7 +61,7 @@ describe('changing attributes', () => {
     const next = reducer(start, { type: 'attribute', id: 'int', value: 1 })
 
     expect(next.attrs.int).toBe(1)
-    expect(next.expertises).toEqual(['Engineering'])
+    expect(next.expertises).toEqual(['Engineering', 'History', 'Religion'])
   })
 
   it('keeps expertises when intellect rises', () => {
@@ -92,18 +92,32 @@ describe('changing ancestry', () => {
 })
 
 describe('changing the kit', () => {
-  it('drops the weapons, the roll and the replacement expertise', () => {
+  it('drops the weapons and the replacement expertise', () => {
     const academic = from({
       kit: 'academic',
       weapons: ['Knife'],
-      marks: 20,
       kitExpertise: 'History',
     })
     const next = reducer(academic, { type: 'kit', kit: 'military' })
 
     expect(next.kit).toBe('military')
     expect(next.weapons).toEqual([])
-    expect(next.marks).toBeNull()
     expect(next.kitExpertise).toBe('')
+  })
+
+  it('keeps the roll for a kit when switching away and back', () => {
+    const rolled = reducer(from({ kit: 'underworld' }), { type: 'marks', marks: 11 })
+    const away = reducer(rolled, { type: 'kit', kit: 'military' })
+    const back = reducer(away, { type: 'kit', kit: 'underworld' })
+
+    expect(away.marks).toEqual({ underworld: 11 })
+    expect(back.marks.underworld).toBe(11)
+  })
+
+  it('rolls each kit separately', () => {
+    const first = reducer(from({ kit: 'underworld' }), { type: 'marks', marks: 11 })
+    const second = reducer({ ...first, kit: 'courtier' }, { type: 'marks', marks: 30 })
+
+    expect(second.marks).toEqual({ underworld: 11, courtier: 30 })
   })
 })

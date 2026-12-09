@@ -5,10 +5,6 @@ export function rankTotal(ranks: Record<string, number>): number {
   return Object.values(ranks).reduce((sum, r) => sum + r, 0)
 }
 
-export function skillModifier(ranks: number, attr: number): number {
-  return ranks + attr
-}
-
 // The free rank from the starting path is one of the five, so the path skill must hold at least 1.
 export function skillError(ranks: Record<string, number>, pathSkill: string): string | null {
   if (Object.values(ranks).some((r) => r < 0 || r > RANK_MAX)) {

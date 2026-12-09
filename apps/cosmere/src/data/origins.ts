@@ -5,6 +5,12 @@ export const ANCESTRIES: { id: AncestryId; name: string; hint: string }[] = [
   { id: 'singer', name: 'Singer', hint: 'Change Form' },
 ]
 
+export function ancestryById(id: AncestryId) {
+  const ancestry = ANCESTRIES.find((a) => a.id === id)
+  if (!ancestry) throw new Error(`Unknown ancestry ${id}`)
+  return ancestry
+}
+
 export const LISTENER = 'Listener'
 
 export const CULTURES = [
@@ -35,8 +41,10 @@ export const FORMS_TALENTS: FormsTalent[] = [
   { id: 'wisdom', name: 'Forms of Wisdom', forms: ['Mediationform', 'Scholarform'] },
 ]
 
-export function formsTalentById(id: string): FormsTalent | undefined {
-  return FORMS_TALENTS.find((t) => t.id === id)
+export function formsTalentById(id: string): FormsTalent {
+  const talent = FORMS_TALENTS.find((t) => t.id === id)
+  if (!talent) throw new Error(`Unknown forms talent ${id}`)
+  return talent
 }
 
 export const EXPERTISE_IDEAS = [

@@ -1,10 +1,10 @@
+import { signed } from '@forge/contract'
 import { Field, NumberStepper } from '@forge/ui'
 import { attributeShort } from '../data/attributes'
 import { EXPERTISE_IDEAS } from '../data/origins'
 import { pathById } from '../data/paths'
 import { SKILL_GROUPS } from '../data/skills'
-import { expertiseSlots } from '../rules/attributes'
-import { RANK_MAX, SKILL_RANKS, rankTotal, skillModifier } from '../rules/skills'
+import { RANK_MAX, SKILL_RANKS, rankTotal } from '../rules/skills'
 import type { StepProps } from './props'
 
 const IDEAS_ID = 'cosmere-expertise-ideas'
@@ -12,7 +12,7 @@ const IDEAS_ID = 'cosmere-expertise-ideas'
 export function SkillsStep({ state, dispatch }: StepProps) {
   const pathSkill = state.path ? pathById(state.path).skill : null
   const total = rankTotal(state.ranks)
-  const slots = expertiseSlots(state.attrs)
+  const slots = state.attrs.int
 
   return (
     <>
@@ -24,7 +24,6 @@ export function SkillsStep({ state, dispatch }: StepProps) {
           <h3 className="cosmere-subhead">{group.title}</h3>
           {group.skills.map((skill) => {
             const ranks = state.ranks[skill.id] ?? 0
-            const modifier = skillModifier(ranks, state.attrs[skill.attr])
             return (
               <div className="cosmere-skill" key={skill.id}>
                 <NumberStepper
@@ -34,9 +33,7 @@ export function SkillsStep({ state, dispatch }: StepProps) {
                   max={total >= SKILL_RANKS ? ranks : RANK_MAX}
                   onChange={(value) => dispatch({ type: 'rank', skill: skill.id, value })}
                 />
-                <span className="cosmere-modifier">
-                  {modifier >= 0 ? `+${modifier}` : modifier}
-                </span>
+                <span className="cosmere-modifier">{signed(ranks + state.attrs[skill.attr])}</span>
               </div>
             )
           })}
@@ -52,7 +49,7 @@ export function SkillsStep({ state, dispatch }: StepProps) {
           <Field
             key={i}
             label={`Expertise ${i + 1}`}
-            hint={i === 0 ? `Intellect ${slots} gives you ${slots} more. A weapon, armour, culture or trade.` : undefined}
+            hint={i === 0 ? `Intellect ${slots} gives you ${slots} more. A weapon, armor, culture or trade.` : undefined}
           >
             <input
               list={IDEAS_ID}

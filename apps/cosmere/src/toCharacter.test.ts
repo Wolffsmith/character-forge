@@ -14,7 +14,7 @@ const human: State = {
   talent: 'warrior',
   kit: 'underworld',
   weapons: ['Knife', 'Sling'],
-  marks: 11,
+  marks: { underworld: 11 },
   purpose: 'Protect my crew',
   obstacle: 'Pride',
   goals: 'Escape the camp\n\nFind a patron',
@@ -38,7 +38,7 @@ describe('toCharacter', () => {
     expect(character.sections.map((s) => s.title)).toEqual([
       'Origins',
       'Attributes',
-      'Defences and resources',
+      'Defenses and resources',
       'Skills',
       'Talents and expertises',
       'Equipment',
@@ -70,11 +70,11 @@ describe('toCharacter', () => {
     expect(value(rows, 'Senses range')).toBe('3 m')
   })
 
-  it('derives defences and resources', () => {
-    const rows = section(character, 'Defences and resources')
-    expect(value(rows, 'Physical defence')).toBe('15')
-    expect(value(rows, 'Cognitive defence')).toBe('14')
-    expect(value(rows, 'Spiritual defence')).toBe('13')
+  it('derives defenses and resources', () => {
+    const rows = section(character, 'Defenses and resources')
+    expect(value(rows, 'Physical defense')).toBe('15')
+    expect(value(rows, 'Cognitive defense')).toBe('14')
+    expect(value(rows, 'Spiritual defense')).toBe('13')
     expect(value(rows, 'Deflect')).toBe('1')
     expect(value(rows, 'Health')).toBe('12')
     expect(value(rows, 'Focus')).toBe('4')
@@ -101,7 +101,7 @@ describe('toCharacter', () => {
     const rows = section(character, 'Equipment')
     expect(value(rows, 'Kit')).toBe('Underworld Kit')
     expect(value(rows, 'Weapons')).toBe('Knife, Sling')
-    expect(value(rows, 'Armour')).toBe('Leather armor (deflect 1)')
+    expect(value(rows, 'Armor')).toBe('Leather armor (deflect 1)')
     expect(value(rows, 'Marks')).toBe('11')
   })
 
@@ -112,6 +112,16 @@ describe('toCharacter', () => {
     expect(value(rows, 'Goal 1')).toBe('Escape the camp')
     expect(value(rows, 'Goal 2')).toBe('Find a patron')
     expect(value(rows, 'Goal 3')).toBeUndefined()
+  })
+
+  it('lists only as many typed expertises as Intellect allows', () => {
+    const slim = toCharacter({
+      ...human,
+      attrs: { ...human.attrs, int: 1 },
+      expertises: ['Engineering', 'History', 'Religion'],
+    })
+    const rows = section(slim, 'Talents and expertises')
+    expect(value(rows, 'Expertises')).toBe('Engineering')
   })
 
   it('gives a singer Change Form and the chosen forms talent', () => {
@@ -140,10 +150,10 @@ describe('toCharacter', () => {
   })
 
   it('omits the weapons row for a kit without any', () => {
-    const prisoner = toCharacter({ ...human, kit: 'prisoner', weapons: [], marks: null })
+    const prisoner = toCharacter({ ...human, kit: 'prisoner', weapons: [] })
     const rows = section(prisoner, 'Equipment')
     expect(value(rows, 'Weapons')).toBeUndefined()
-    expect(value(rows, 'Armour')).toBe('None')
+    expect(value(rows, 'Armor')).toBe('None')
     expect(value(rows, 'Marks')).toBeUndefined()
   })
 })

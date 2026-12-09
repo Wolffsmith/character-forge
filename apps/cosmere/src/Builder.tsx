@@ -2,8 +2,8 @@ import { useReducer } from 'react'
 import type { BuilderProps } from '@forge/contract'
 import { Stepper, type Step } from '@forge/ui'
 import './cosmere.css'
+import { attributeError } from './rules/attributes'
 import {
-  attributesError,
   kitError,
   originsError,
   pathError,
@@ -31,7 +31,7 @@ export default function Builder({ onComplete, onCancel }: BuilderProps) {
     {
       id: 'attributes',
       title: 'Attributes',
-      error: attributesError(state),
+      error: attributeError(state.attrs),
       content: <AttributesStep {...props} />,
     },
     {
@@ -51,13 +51,11 @@ export default function Builder({ onComplete, onCancel }: BuilderProps) {
   ]
 
   return (
-    <div className="cosmere">
-      <Stepper
-        steps={steps}
-        onFinish={() => onComplete(toCharacter(state))}
-        onCancel={onCancel}
-        finishLabel="Create character"
-      />
-    </div>
+    <Stepper
+      steps={steps}
+      onFinish={() => onComplete(toCharacter(state))}
+      onCancel={onCancel}
+      finishLabel="Create character"
+    />
   )
 }
