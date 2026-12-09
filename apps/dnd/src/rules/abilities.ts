@@ -1,5 +1,4 @@
-import { ABILITY_IDS } from '../data/abilities'
-import type { AbilityId, Scores } from '../types'
+import { ABILITY_IDS, type AbilityId, type Scores } from '../data/abilities'
 
 export const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8]
 
@@ -37,8 +36,7 @@ export function increaseError(inc: Partial<Scores>, allowed: AbilityId[]): strin
     return 'Bonuses can only go to the abilities your background lists'
   }
   const amounts = given.map(([, amount]) => amount).sort((a, b) => a - b).join(',')
-  const spread = amounts === '1,1,1' && given.length === allowed.length
-  if (amounts === '1,2' || spread) return null
+  if (amounts === '1,2' || amounts === '1,1,1') return null
   return 'Raise one ability by 2 and another by 1, or raise all three by 1'
 }
 

@@ -1,4 +1,4 @@
-import type { AbilityId } from '../types'
+import type { AbilityId } from './abilities'
 
 export type Background = {
   id: string
@@ -7,6 +7,8 @@ export type Background = {
   skills: string[]
   feat: string
 }
+
+export const ALERT = 'Alert'
 
 export const BACKGROUNDS: Background[] = [
   {
@@ -21,7 +23,7 @@ export const BACKGROUNDS: Background[] = [
     name: 'Criminal',
     abilities: ['dex', 'con', 'int'],
     skills: ['Sleight of Hand', 'Stealth'],
-    feat: 'Alert',
+    feat: ALERT,
   },
   {
     id: 'sage',
@@ -39,6 +41,8 @@ export const BACKGROUNDS: Background[] = [
   },
 ]
 
-export function findBackground(id: string | null): Background | undefined {
-  return BACKGROUNDS.find((b) => b.id === id)
+export function backgroundById(id: string): Background {
+  const background = BACKGROUNDS.find((b) => b.id === id)
+  if (!background) throw new Error(`Unknown background ${id}`)
+  return background
 }

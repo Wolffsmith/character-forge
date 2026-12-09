@@ -1,23 +1,22 @@
-import { findBackground } from '../data/backgrounds'
-import { findClass } from '../data/classes'
-import { findSpecies } from '../data/species'
-import type { State } from '../types'
+import { backgroundById } from '../data/backgrounds'
+import { classById } from '../data/classes'
+import { speciesById } from '../data/species'
+import type { State } from '../state'
 import { arrayError, increaseError, pointBuyError } from './abilities'
 import { skillChoiceError } from './skills'
 
 export function classError(s: State): string | null {
-  return findClass(s.classId) ? null : 'Choose a class'
+  return s.classId ? null : 'Choose a class'
 }
 
 export function backgroundError(s: State): string | null {
-  const background = findBackground(s.backgroundId)
-  if (!background) return 'Choose a background'
-  return increaseError(s.increases, background.abilities)
+  if (!s.backgroundId) return 'Choose a background'
+  return increaseError(s.increases, backgroundById(s.backgroundId).abilities)
 }
 
 export function speciesError(s: State): string | null {
-  const species = findSpecies(s.speciesId)
-  if (!species) return 'Choose a species'
+  if (!s.speciesId) return 'Choose a species'
+  const species = speciesById(s.speciesId)
   if (species.lineage && !(s.lineage && species.lineage.options.includes(s.lineage))) {
     return `Choose your ${species.lineage.label}`
   }
@@ -30,12 +29,12 @@ export function scoresError(s: State): string | null {
 }
 
 export function skillsError(s: State): string | null {
-  const species = findSpecies(s.speciesId)
+  const species = s.speciesId ? speciesById(s.speciesId) : null
   const extra = species?.skillFrom ? 1 : 0
-  if (extra && !s.extraSkill) return `Pick the extra skill your ${species?.name} gives you`
+  if (species && extra && !s.extraSkill) return `Pick the extra skill your ${species.name} gives you`
   const picked = s.extraSkill ? [...s.skills, s.extraSkill] : s.skills
-  const background = findBackground(s.backgroundId)
-  return skillChoiceError(picked, s.classId ?? '', background?.skills ?? [], extra, species?.skillFrom)
+  const fromBackground = s.backgroundId ? backgroundById(s.backgroundId).skills : []
+  return skillChoiceError(picked, s.classId ?? '', fromBackground, extra, species?.skillFrom)
 }
 
 export function firstError(s: State): string | null {

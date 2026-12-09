@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { initialState, reduce, type Action } from '../state'
-import { firstError, scoresError, skillsError, speciesError } from './validate'
+import { initialState, reducer, type Action } from '../state'
+import { firstError, scoresError, skillsError, speciesError } from './checks'
 
 function run(...actions: Action[]) {
-  return actions.reduce(reduce, initialState())
+  return actions.reduce(reducer, initialState)
 }
 
 describe('step errors', () => {
   it('asks for a choice before anything is picked', () => {
-    expect(firstError(initialState())).toBe('Choose a class')
+    expect(firstError(initialState)).toBe('Choose a class')
   })
 
   it('wants the lineage when the species has one', () => {
@@ -23,7 +23,7 @@ describe('step errors', () => {
   })
 
   it('checks the method that is in use', () => {
-    expect(scoresError(initialState())).toBeNull()
+    expect(scoresError(initialState)).toBeNull()
     expect(scoresError(run({ type: 'method', method: 'pointbuy' }))).not.toBeNull()
   })
 
@@ -35,6 +35,6 @@ describe('step errors', () => {
       { type: 'skills', picks: ['Arcana', 'History'] },
     )
     expect(skillsError(state)).not.toBeNull()
-    expect(skillsError(reduce(state, { type: 'extraSkill', skill: 'Stealth' }))).toBeNull()
+    expect(skillsError(reducer(state, { type: 'extraSkill', skill: 'Stealth' }))).toBeNull()
   })
 })

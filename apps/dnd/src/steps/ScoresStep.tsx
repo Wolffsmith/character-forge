@@ -1,16 +1,15 @@
+import { signed } from '@forge/contract'
 import { ChoiceGrid, Field, NumberStepper, type Choice } from '@forge/ui'
-import { ABILITIES } from '../data/abilities'
+import { ABILITIES, type AbilityId, type Scores } from '../data/abilities'
 import { modifier, POINT_BUDGET, pointBuyCost, STANDARD_ARRAY } from '../rules/abilities'
-import { finalScores, type StepProps } from '../state'
-import { signed } from '../toCharacter'
-import type { AbilityId, ScoreMethod, Scores } from '../types'
+import { finalScores, type ScoreMethod } from '../state'
+import type { StepProps } from './props'
 
 const methods: (Choice & { id: ScoreMethod })[] = [
   { id: 'array', label: 'Standard array', hint: '15, 14, 13, 12, 10, 8' },
   { id: 'pointbuy', label: 'Point buy', hint: `${POINT_BUDGET} points to spend` },
 ]
 
-// The highest score this ability can reach with the points still unspent.
 function ceiling(scores: Scores, id: AbilityId): number {
   let top = scores[id]
   while (top < 15 && pointBuyCost({ ...scores, [id]: top + 1 }) <= POINT_BUDGET) top++

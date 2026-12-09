@@ -1,14 +1,14 @@
 import { ChoiceGrid, Field } from '@forge/ui'
-import { findBackground } from '../data/backgrounds'
-import { findClass } from '../data/classes'
-import { findSpecies } from '../data/species'
-import type { StepProps } from '../state'
+import { backgroundById } from '../data/backgrounds'
+import { classById } from '../data/classes'
+import { speciesById } from '../data/species'
+import type { StepProps } from './props'
 
 export function SkillsStep({ state, dispatch }: StepProps) {
-  const cls = findClass(state.classId)
-  const background = findBackground(state.backgroundId)
-  const species = findSpecies(state.speciesId)
-  if (!cls) return null
+  if (!state.classId) return null
+  const cls = classById(state.classId)
+  const background = state.backgroundId ? backgroundById(state.backgroundId) : null
+  const species = state.speciesId ? speciesById(state.speciesId) : null
 
   const fromBackground = background?.skills ?? []
   const classOptions = cls.skills

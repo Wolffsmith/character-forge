@@ -1,4 +1,6 @@
-import type { AbilityId } from '../types'
+export type AbilityId = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'
+
+export type Scores = Record<AbilityId, number>
 
 export const ABILITIES: { id: AbilityId; name: string; short: string }[] = [
   { id: 'str', name: 'Strength', short: 'Str' },
@@ -11,10 +13,8 @@ export const ABILITIES: { id: AbilityId; name: string; short: string }[] = [
 
 export const ABILITY_IDS = ABILITIES.map((a) => a.id)
 
-export function abilityName(id: AbilityId): string {
-  return ABILITIES.find((a) => a.id === id)?.name ?? id
-}
-
-export function abilityShort(id: AbilityId): string {
-  return ABILITIES.find((a) => a.id === id)?.short ?? id
+export function abilityById(id: AbilityId) {
+  const ability = ABILITIES.find((a) => a.id === id)
+  if (!ability) throw new Error(`Unknown ability ${id}`)
+  return ability
 }

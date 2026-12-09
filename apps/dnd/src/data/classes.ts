@@ -1,4 +1,4 @@
-import type { AbilityId } from '../types'
+import type { AbilityId } from './abilities'
 
 export type ClassInfo = {
   id: string
@@ -57,6 +57,8 @@ export const CLASSES: ClassInfo[] = [
   },
 ]
 
-export function findClass(id: string | null): ClassInfo | undefined {
-  return CLASSES.find((c) => c.id === id)
+export function classById(id: string): ClassInfo {
+  const cls = CLASSES.find((c) => c.id === id)
+  if (!cls) throw new Error(`Unknown class ${id}`)
+  return cls
 }

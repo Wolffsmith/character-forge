@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { initialState, reduce, finalScores, type Action } from './state'
-import type { State } from './types'
+import { finalScores, initialState, reducer, type Action, type State } from './state'
 
 function run(...actions: Action[]): State {
-  return actions.reduce(reduce, initialState())
+  return actions.reduce(reducer, initialState)
 }
 
 describe('changing class', () => {

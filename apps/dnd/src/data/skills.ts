@@ -1,4 +1,4 @@
-import type { AbilityId } from '../types'
+import type { AbilityId } from './abilities'
 
 export const SKILLS: { name: string; ability: AbilityId }[] = [
   { name: 'Acrobatics', ability: 'dex' },

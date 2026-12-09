@@ -1,6 +1,6 @@
 import { ChoiceGrid, Field, type Choice } from '@forge/ui'
-import { findSpecies, SPECIES, speciesSpeed } from '../data/species'
-import type { StepProps } from '../state'
+import { SPECIES, speciesById, speciesSpeed } from '../data/species'
+import type { StepProps } from './props'
 
 const options: Choice[] = SPECIES.map((s) => ({
   id: s.id,
@@ -9,11 +9,12 @@ const options: Choice[] = SPECIES.map((s) => ({
 }))
 
 export function SpeciesStep({ state, dispatch }: StepProps) {
-  const species = findSpecies(state.speciesId)
+  const species = state.speciesId ? speciesById(state.speciesId) : null
 
   return (
     <>
       <ChoiceGrid
+        label="Species"
         options={options}
         selected={state.speciesId ? [state.speciesId] : []}
         max={1}

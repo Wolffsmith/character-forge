@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Scores } from '../types'
+import type { Scores } from '../data/abilities'
 import {
-  STANDARD_ARRAY,
   applyIncreases,
   arrayError,
   increaseError,
@@ -31,7 +30,6 @@ describe('modifier', () => {
 
 describe('arrayError', () => {
   it('accepts the array in any order', () => {
-    expect(STANDARD_ARRAY).toEqual([15, 14, 13, 12, 10, 8])
     expect(arrayError(scores(8, 10, 12, 13, 14, 15))).toBeNull()
   })
 

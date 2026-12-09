@@ -8,6 +8,7 @@ export type Species = {
   lineage?: { label: string; options: string[] }
   speedByLineage?: Record<string, number>
   skillFrom?: string[]
+  hpBonus?: number
 }
 
 export const SPECIES: Species[] = [
@@ -21,7 +22,7 @@ export const SPECIES: Species[] = [
       options: ['Black', 'Blue', 'Brass', 'Bronze', 'Copper', 'Gold', 'Green', 'Red', 'Silver', 'White'],
     },
   },
-  { id: 'dwarf', name: 'Dwarf', speed: 30, sizes: ['Medium'] },
+  { id: 'dwarf', name: 'Dwarf', speed: 30, sizes: ['Medium'], hpBonus: 1 },
   {
     id: 'elf',
     name: 'Elf',
@@ -67,8 +68,10 @@ export const SPECIES: Species[] = [
   },
 ]
 
-export function findSpecies(id: string | null): Species | undefined {
-  return SPECIES.find((s) => s.id === id)
+export function speciesById(id: string): Species {
+  const species = SPECIES.find((s) => s.id === id)
+  if (!species) throw new Error(`Unknown species ${id}`)
+  return species
 }
 
 export function speciesSpeed(species: Species, lineage: string | null): number {

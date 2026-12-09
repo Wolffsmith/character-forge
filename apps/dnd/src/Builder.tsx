@@ -2,8 +2,8 @@ import { useReducer } from 'react'
 import { nameError, type BuilderProps } from '@forge/contract'
 import { Stepper, type Step } from '@forge/ui'
 import './dnd.css'
-import { backgroundError, classError, scoresError, skillsError, speciesError } from './rules/validate'
-import { initialState, reduce } from './state'
+import { backgroundError, classError, scoresError, skillsError, speciesError } from './rules/checks'
+import { initialState, reducer } from './state'
 import { BackgroundStep } from './steps/BackgroundStep'
 import { ClassStep } from './steps/ClassStep'
 import { NameStep } from './steps/NameStep'
@@ -13,7 +13,7 @@ import { SpeciesStep } from './steps/SpeciesStep'
 import { toCharacter } from './toCharacter'
 
 export default function Builder({ onComplete, onCancel }: BuilderProps) {
-  const [state, dispatch] = useReducer(reduce, undefined, initialState)
+  const [state, dispatch] = useReducer(reducer, initialState)
   const props = { state, dispatch }
 
   const steps: Step[] = [
@@ -26,13 +26,11 @@ export default function Builder({ onComplete, onCancel }: BuilderProps) {
   ]
 
   return (
-    <div className="dnd-builder">
-      <Stepper
-        steps={steps}
-        onFinish={() => onComplete(toCharacter(state))}
-        onCancel={onCancel}
-        finishLabel="Create character"
-      />
-    </div>
+    <Stepper
+      steps={steps}
+      onFinish={() => onComplete(toCharacter(state))}
+      onCancel={onCancel}
+      finishLabel="Create character"
+    />
   )
 }

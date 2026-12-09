@@ -1,10 +1,27 @@
-import type { Dispatch } from 'react'
-import { ABILITY_IDS } from './data/abilities'
-import { findBackground } from './data/backgrounds'
-import { findClass } from './data/classes'
-import { findSpecies } from './data/species'
+import { ABILITY_IDS, type AbilityId, type Scores } from './data/abilities'
+import { backgroundById } from './data/backgrounds'
+import { classById } from './data/classes'
+import { speciesById } from './data/species'
 import { applyIncreases, STANDARD_ARRAY } from './rules/abilities'
-import type { AbilityId, IncreaseMode, ScoreMethod, Scores, State } from './types'
+
+export type ScoreMethod = 'array' | 'pointbuy'
+
+export type IncreaseMode = 'split' | 'spread'
+
+export type State = {
+  classId: string | null
+  backgroundId: string | null
+  increaseMode: IncreaseMode
+  increases: Partial<Scores>
+  speciesId: string | null
+  lineage: string | null
+  size: string | null
+  method: ScoreMethod
+  scores: Scores
+  skills: string[]
+  extraSkill: string | null
+  name: string
+}
 
 export type Action =
   | { type: 'class'; id: string }
@@ -20,8 +37,6 @@ export type Action =
   | { type: 'extraSkill'; skill: string | null }
   | { type: 'name'; value: string }
 
-export type StepProps = { state: State; dispatch: Dispatch<Action> }
-
 function arrayScores(): Scores {
   const [str, dex, con, int, wis, cha] = STANDARD_ARRAY
   return { str, dex, con, int, wis, cha }
@@ -31,21 +46,19 @@ function flatScores(): Scores {
   return { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }
 }
 
-export function initialState(): State {
-  return {
-    classId: null,
-    backgroundId: null,
-    increaseMode: 'split',
-    increases: {},
-    speciesId: null,
-    lineage: null,
-    size: null,
-    method: 'array',
-    scores: arrayScores(),
-    skills: [],
-    extraSkill: null,
-    name: '',
-  }
+export const initialState: State = {
+  classId: null,
+  backgroundId: null,
+  increaseMode: 'split',
+  increases: {},
+  speciesId: null,
+  lineage: null,
+  size: null,
+  method: 'array',
+  scores: arrayScores(),
+  skills: [],
+  extraSkill: null,
+  name: '',
 }
 
 export function finalScores(state: State): Scores {
@@ -60,9 +73,9 @@ function spread(abilities: AbilityId[]): Partial<Scores> {
 
 // Run after any earlier choice changes: later picks that are no longer legal go.
 function prune(state: State): State {
-  const cls = findClass(state.classId)
-  const background = findBackground(state.backgroundId)
-  const species = findSpecies(state.speciesId)
+  const cls = state.classId ? classById(state.classId) : null
+  const background = state.backgroundId ? backgroundById(state.backgroundId) : null
+  const species = state.speciesId ? speciesById(state.speciesId) : null
   const fromBackground = background?.skills ?? []
 
   const skills = state.skills
@@ -94,20 +107,19 @@ function assign(state: State, ability: AbilityId, value: number): Scores {
   return scores
 }
 
-export function reduce(state: State, action: Action): State {
+export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'class':
       return prune({ ...state, classId: action.id })
 
     case 'background': {
-      const background = findBackground(action.id)
-      const increases =
-        background && state.increaseMode === 'spread' ? spread(background.abilities) : state.increases
+      const background = backgroundById(action.id)
+      const increases = state.increaseMode === 'spread' ? spread(background.abilities) : state.increases
       return prune({ ...state, backgroundId: action.id, increases })
     }
 
     case 'increaseMode': {
-      const background = findBackground(state.backgroundId)
+      const background = state.backgroundId ? backgroundById(state.backgroundId) : null
       const increases = action.mode === 'spread' && background ? spread(background.abilities) : {}
       return { ...state, increaseMode: action.mode, increases }
     }
@@ -124,8 +136,8 @@ export function reduce(state: State, action: Action): State {
 
     case 'species': {
       if (action.id === state.speciesId) return state
-      const species = findSpecies(action.id)
-      const size = species && species.sizes.length === 1 ? species.sizes[0] : null
+      const species = speciesById(action.id)
+      const size = species.sizes.length === 1 ? species.sizes[0] : null
       return prune({ ...state, speciesId: action.id, lineage: null, size })
     }
 

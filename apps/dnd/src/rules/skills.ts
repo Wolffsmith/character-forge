@@ -1,4 +1,4 @@
-import { findClass } from '../data/classes'
+import { classById } from '../data/classes'
 import { SKILL_NAMES } from '../data/skills'
 
 // The extra skills (a species trait) may come from extraPool; the rest must come from the class list.
@@ -9,8 +9,8 @@ export function skillChoiceError(
   extra: number,
   extraPool: string[] = SKILL_NAMES,
 ): string | null {
-  const cls = findClass(classId)
-  if (!cls) return 'Choose a class first'
+  if (!classId) return 'Choose a class first'
+  const cls = classById(classId)
 
   if (new Set(picked).size !== picked.length) return 'Each skill can only be picked once'
   const taken = picked.find((skill) => backgroundSkills.includes(skill))

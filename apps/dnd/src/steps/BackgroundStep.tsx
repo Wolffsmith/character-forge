@@ -1,8 +1,8 @@
 import { ChoiceGrid, Field, type Choice } from '@forge/ui'
-import { abilityName } from '../data/abilities'
-import { BACKGROUNDS, findBackground } from '../data/backgrounds'
-import type { StepProps } from '../state'
-import type { AbilityId, IncreaseMode, Scores } from '../types'
+import { abilityById, type AbilityId, type Scores } from '../data/abilities'
+import { BACKGROUNDS, backgroundById } from '../data/backgrounds'
+import type { IncreaseMode } from '../state'
+import type { StepProps } from './props'
 
 const options: Choice[] = BACKGROUNDS.map((b) => ({
   id: b.id,
@@ -20,11 +20,12 @@ function holder(increases: Partial<Scores>, amount: number): string {
 }
 
 export function BackgroundStep({ state, dispatch }: StepProps) {
-  const background = findBackground(state.backgroundId)
+  const background = state.backgroundId ? backgroundById(state.backgroundId) : null
 
   return (
     <>
       <ChoiceGrid
+        label="Background"
         options={options}
         selected={state.backgroundId ? [state.backgroundId] : []}
         max={1}
@@ -34,7 +35,7 @@ export function BackgroundStep({ state, dispatch }: StepProps) {
         <div className="dnd-increases">
           <Field
             label="Ability score increases"
-            hint={`${background.name} raises ${background.abilities.map(abilityName).join(', ')}.`}
+            hint={`${background.name} raises ${background.abilities.map((id) => abilityById(id).name).join(', ')}.`}
           >
             <ChoiceGrid
               options={modes}
@@ -55,7 +56,7 @@ export function BackgroundStep({ state, dispatch }: StepProps) {
                   </option>
                   {background.abilities.map((id) => (
                     <option key={id} value={id}>
-                      {abilityName(id)}
+                      {abilityById(id).name}
                     </option>
                   ))}
                 </select>
