@@ -21,6 +21,7 @@ export default defineConfig({
         'react-dom': { singleton: true },
         '@forge/contract': { singleton: true, requiredVersion: false },
       },
+      shareStrategy: 'loaded-first',
       dts: false,
     }),
     withZephyr(),
