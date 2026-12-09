@@ -7,7 +7,7 @@ export default defineConfig({
   server: { port: 3001 },
   dev: { assetPrefix: true },
   output: { assetPrefix: 'auto' },
-  html: { title: 'Dungeons & Dragons builder' },
+  html: { title: 'Fifth Edition builder' },
   plugins: [
     pluginReact(),
     pluginModuleFederation({

@@ -12,7 +12,7 @@ export const SYSTEMS: SystemInfo[] = [
   {
     id: 'dnd',
     label: SYSTEM_NAMES.dnd,
-    tagline: 'SRD 5.2: class, background, species, level 1.',
+    tagline: 'Class, background, species and scores at level 1.',
     load: () => import('dnd/Builder'),
   },
   {

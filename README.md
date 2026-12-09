@@ -6,7 +6,7 @@ I play and run these games, so the domain was the easy part. It also happens to 
 
 - **Mausritter**: mostly rolled. Attributes, background from the HP/pips table, starting gear, details.
 - **Cosmere RPG** (Stormlight): point allocation. Ancestry, cultures, path, attributes, skills, a talent, a starting kit.
-- **D&D 2024** (SRD 5.2): choice driven. Fighter, Rogue or Wizard, background, species, ability scores, skills.
+- **Fifth Edition** (SRD 5.2, the 2024 rules): choice driven. Fighter, Rogue or Wizard, background, species, ability scores, skills.
 
 All three are level 1 only and enforce the creation rules: you can't leave a step while it is invalid.
 
@@ -89,7 +89,7 @@ What gets written into the build is not a fixed version but the remote's address
 
 - Levelling up, multiclassing, spells, full talent trees, shopping for gear.
 - Accounts or a backend. Characters live in the browser.
-- Level 1 class features in D&D that need more choices: the Rogue's Expertise, Weapon Mastery, Fighting Style, spells. Also Human's extra origin feat, and armor: the sheet shows unarmored AC.
+- Level 1 class features in Fifth Edition that need more choices: the Rogue's Expertise, Weapon Mastery, Fighting Style, spells. Also Human's extra origin feat, and armor: the sheet shows unarmored AC.
 
 ## Credits and licences
 
