@@ -23,6 +23,7 @@ export default function App() {
   }
 
   function goHome() {
+    setSaveFailed(false)
     setView({ kind: 'home' })
   }
 
@@ -39,7 +40,11 @@ export default function App() {
 
   function remove(character: Character) {
     if (!window.confirm(`Delete ${character.name}? This cannot be undone.`)) return
-    deleteCharacter(character.id)
+    try {
+      deleteCharacter(character.id)
+    } catch {
+      return
+    }
     setCharacters(loadCharacters())
   }
 
