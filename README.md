@@ -34,7 +34,7 @@ A remote runs its own wizard, owns its rules and data, and hands back a `Charact
 
 The UI kit is a remote too. The host and the three builders all import `ui/kit`, so the components and the stylesheet are downloaded once, from one deployment, and a change to the kit reaches every app without rebuilding any of them. For types and for the host's tests the same `ui/kit` specifier resolves to the workspace package; only the bundler treats it as a remote.
 
-If a builder fails to load, the host says so and offers a retry; the other systems keep working. The kit is different: everything depends on it, so if it cannot be loaded the host only shows a plain message asking to reload.
+If a builder fails to load, the host says so and offers to reload the page; the other systems keep working. A reload rather than a retry because the federation runtime remembers a remote that failed, and importing it again in the same page returns an empty module. The kit is different: everything depends on it, so if it cannot be loaded the host only shows a plain message asking to reload.
 
 ## Running it
 

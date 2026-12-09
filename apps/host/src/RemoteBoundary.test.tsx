@@ -23,12 +23,19 @@ afterEach(() => {
 })
 
 describe('RemoteBoundary', () => {
-  it('offers a retry when the remote fails to load', async () => {
+  it('offers a reload when the remote fails to load', async () => {
     const load = vi.fn().mockRejectedValue(new Error('network down'))
     render(<RemoteBoundary load={load} builderProps={builderProps} label="Cosmere" />)
 
     await screen.findByText('Could not load the Cosmere builder')
-    screen.getByRole('button', { name: 'Retry' })
+    screen.getByRole('button', { name: 'Reload the page' })
+  })
+
+  it('treats an empty module as a load failure', async () => {
+    const load = vi.fn().mockResolvedValue({})
+    render(<RemoteBoundary load={load} builderProps={builderProps} label="Cosmere" />)
+
+    await screen.findByText('Could not load the Cosmere builder')
   })
 
   it('does not call a render error a load failure and offers a way back', async () => {
@@ -37,24 +44,11 @@ describe('RemoteBoundary', () => {
     render(<RemoteBoundary load={load} builderProps={{ ...builderProps, onCancel }} label="Cosmere" />)
 
     await screen.findByText('The Cosmere builder stopped working')
-    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Reload the page' })).toBeNull()
 
     await userEvent.click(screen.getByRole('button', { name: 'Back to start' }))
 
     expect(onCancel).toHaveBeenCalledTimes(1)
-  })
-
-  it('calls load again when Retry is clicked', async () => {
-    const load = vi
-      .fn()
-      .mockRejectedValueOnce(new Error('network down'))
-      .mockResolvedValue({ default: Hello })
-    render(<RemoteBoundary load={load} builderProps={builderProps} label="Cosmere" />)
-
-    await userEvent.click(await screen.findByRole('button', { name: 'Retry' }))
-
-    await screen.findByText('Builder is ready')
-    expect(load).toHaveBeenCalledTimes(2)
   })
 
   it('renders the component once the remote resolves', async () => {

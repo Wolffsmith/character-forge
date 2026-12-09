@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useMemo, useState } from 'react'
+import { Component, lazy, Suspense, useMemo } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 import type { BuilderProps } from '@forge/contract'
 import { Button } from 'ui/kit'
@@ -13,7 +13,6 @@ type RemoteBoundaryProps = {
 
 type CatcherProps = {
   label: string
-  onRetry: () => void
   onBack: () => void
   children: ReactNode
 }
@@ -32,13 +31,13 @@ class Catcher extends Component<CatcherProps, { failure: Failure }> {
 
   render() {
     const { failure } = this.state
-    const { label, onRetry, onBack } = this.props
+    const { label, onBack } = this.props
     if (failure === null) return this.props.children
     if (failure === 'load') {
       return (
         <div className="remote-error" role="alert">
           <p>{`Could not load the ${label} builder`}</p>
-          <Button onClick={onRetry}>Retry</Button>
+          <Button onClick={() => window.location.reload()}>Reload the page</Button>
         </div>
       )
     }
@@ -52,20 +51,26 @@ class Catcher extends Component<CatcherProps, { failure: Failure }> {
 }
 
 export function RemoteBoundary({ load, builderProps, label }: RemoteBoundaryProps) {
-  const [attempt, setAttempt] = useState(0)
-  // A lazy component remembers a rejected promise, so each attempt gets a fresh one.
+  // The federation runtime remembers a remote that failed, so a second import in the same page
+  // hands back an empty module. The way out of a load failure is a reload, not another import.
   const Remote = useMemo(
     () =>
       lazy(() =>
-        load().catch((error: unknown) => {
-          throw new LoadFailure(error instanceof Error ? error.message : 'load failed')
-        }),
+        load().then(
+          (loaded) => {
+            if (typeof loaded?.default !== 'function') throw new LoadFailure('empty module')
+            return loaded
+          },
+          (error: unknown) => {
+            throw new LoadFailure(error instanceof Error ? error.message : 'load failed')
+          },
+        ),
       ),
-    [load, attempt],
+    [load],
   )
 
   return (
-    <Catcher key={attempt} label={label} onRetry={() => setAttempt((n) => n + 1)} onBack={builderProps.onCancel}>
+    <Catcher label={label} onBack={builderProps.onCancel}>
       <Suspense fallback={<p className="remote-loading" role="status">{`Loading the ${label} builder...`}</p>}>
         <Remote {...builderProps} />
       </Suspense>
