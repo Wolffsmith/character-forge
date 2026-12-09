@@ -7,9 +7,6 @@ export default defineConfig({
   server: { port: 3003 },
   dev: { assetPrefix: true },
   html: { title: 'Mausritter builder' },
-  source: {
-    include: [/[\\/]packages[\\/](contract|ui)[\\/]src[\\/]/],
-  },
   plugins: [
     pluginReact(),
     pluginModuleFederation({
@@ -19,6 +16,8 @@ export default defineConfig({
       shared: {
         react: { singleton: true },
         'react-dom': { singleton: true },
+        '@forge/ui': { singleton: true, requiredVersion: false },
+        '@forge/contract': { singleton: true, requiredVersion: false },
       },
       dts: false,
     }),
