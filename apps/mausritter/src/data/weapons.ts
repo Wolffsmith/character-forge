@@ -4,7 +4,7 @@ export type Weapon = {
   damage: string
 }
 
-export const weapons: Weapon[] = [
+export const WEAPONS: Weapon[] = [
   { id: 'improvised', name: 'Improvised', damage: 'd6' },
   { id: 'light', name: 'Light', damage: 'd6' },
   { id: 'medium', name: 'Medium', damage: 'd6/d8' },
@@ -13,6 +13,8 @@ export const weapons: Weapon[] = [
   { id: 'heavy-ranged', name: 'Heavy ranged', damage: 'd8' },
 ]
 
-export function findWeapon(id: string): Weapon | undefined {
-  return weapons.find((weapon) => weapon.id === id)
+export function weaponById(id: string): Weapon {
+  const weapon = WEAPONS.find((w) => w.id === id)
+  if (!weapon) throw new RangeError(`Unknown weapon: ${id}`)
+  return weapon
 }

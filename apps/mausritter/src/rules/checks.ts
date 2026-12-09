@@ -1,5 +1,6 @@
 import { nameError } from '@forge/contract'
-import { attrsOf, extraCount, type State } from './wizard'
+import type { State } from '../state'
+import { attrsOf, extraCount } from './extras'
 
 export function attrsError(state: State): string | null {
   return attrsOf(state) ? null : 'Roll your attributes to continue'
@@ -18,8 +19,8 @@ export function gearError(state: State): string | null {
 }
 
 export function detailsError(state: State): string | null {
-  const { birthsign, coatColor, coatPattern, detail } = state
-  if (birthsign === null || coatColor === null || coatPattern === null || detail === null) {
+  const { birthsign, coatColour, coatPattern, detail } = state
+  if (birthsign === null || coatColour === null || coatPattern === null || detail === null) {
     return 'Roll or choose a birthsign, coat and physical detail'
   }
   return nameError(state.name)

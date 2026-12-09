@@ -1,25 +1,22 @@
-import type { Dispatch } from 'react'
 import { rollDie } from '@forge/contract'
 import { Button, Field } from '@forge/ui'
-import { birthsigns, coatColors, coatPatterns, physicalDetails } from '../data/details'
-import { d66 } from '../rules/d66'
-import type { Action, DetailPatch, State } from '../rules/wizard'
+import { BIRTHSIGNS, COAT_COLOURS, COAT_PATTERNS, PHYSICAL_DETAILS } from '../data/details'
+import type { DetailPatch } from '../state'
+import type { StepProps } from './props'
 
-type Props = { state: State; dispatch: Dispatch<Action> }
+type DetailKey = keyof DetailPatch
 
-type DetailKey = 'birthsign' | 'coatColor' | 'coatPattern' | 'detail'
+const detailKeys = Object.keys(PHYSICAL_DETAILS).map(Number)
 
-const detailKeys = Object.keys(physicalDetails).map(Number)
-
-export function DetailsStep({ state, dispatch }: Props) {
+export function DetailsStep({ state, dispatch }: StepProps) {
   function rollAll() {
     dispatch({
       type: 'details',
       patch: {
         birthsign: rollDie(6),
-        coatColor: rollDie(6),
+        coatColour: rollDie(6),
         coatPattern: rollDie(6),
-        detail: d66(rollDie(6), rollDie(6)),
+        detail: rollDie(6) * 10 + rollDie(6),
       },
     })
   }
@@ -43,40 +40,35 @@ export function DetailsStep({ state, dispatch }: Props) {
   }
 
   return (
-    <div>
+    <>
       <Button variant="ghost" onClick={rollAll}>
         Roll all details
       </Button>
-      <div className="mm-details">
+      <div className="mausritter-details">
         {select(
           'birthsign',
           'Birthsign',
-          birthsigns.map((b, i) => ({ value: i + 1, text: `${b.name} (${b.disposition})` })),
+          BIRTHSIGNS.map((b, i) => ({ value: i + 1, text: `${b.name} (${b.disposition})` })),
         )}
         {select(
-          'coatColor',
+          'coatColour',
           'Coat colour',
-          coatColors.map((c, i) => ({ value: i + 1, text: c })),
+          COAT_COLOURS.map((c, i) => ({ value: i + 1, text: c })),
         )}
         {select(
           'coatPattern',
           'Coat pattern',
-          coatPatterns.map((p, i) => ({ value: i + 1, text: p })),
+          COAT_PATTERNS.map((p, i) => ({ value: i + 1, text: p })),
         )}
         {select(
           'detail',
           'Physical detail',
-          detailKeys.map((k) => ({ value: k, text: physicalDetails[k] })),
+          detailKeys.map((k) => ({ value: k, text: PHYSICAL_DETAILS[k] })),
         )}
       </div>
       <Field label="Name">
-        <input
-          type="text"
-          value={state.name}
-          maxLength={60}
-          onChange={(e) => dispatch({ type: 'name', name: e.target.value })}
-        />
+        <input value={state.name} onChange={(e) => dispatch({ type: 'name', name: e.target.value })} />
       </Field>
-    </div>
+    </>
   )
 }

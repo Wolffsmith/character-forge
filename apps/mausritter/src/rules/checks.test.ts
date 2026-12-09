@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { attrsError, backgroundError, detailsError, gearError } from './validate'
-import { initialState, reduce, type Action, type State } from './wizard'
+import { initialState, reducer, type Action, type State } from '../state'
+import { attrsError, backgroundError, detailsError, gearError } from './checks'
 
 function run(...actions: Action[]): State {
-  return actions.reduce(reduce, initialState)
+  return actions.reduce(reducer, initialState)
 }
 
 describe('attrsError', () => {
@@ -36,7 +36,7 @@ describe('backgroundError', () => {
       { type: 'extraRoll', hp: 4, pips: 4 },
     )
     expect(backgroundError(mid)).not.toBeNull()
-    expect(backgroundError(reduce(mid, { type: 'extraPick', pick: 'A' }))).toBeNull()
+    expect(backgroundError(reducer(mid, { type: 'extraPick', pick: 'A' }))).toBeNull()
 
     const low = run(
       { type: 'attrs', attrs: { str: 7, dex: 5, wil: 4 } },
@@ -50,12 +50,12 @@ describe('backgroundError', () => {
 describe('gearError', () => {
   it('wants a weapon', () => {
     expect(gearError(initialState)).not.toBeNull()
-    expect(gearError(reduce(initialState, { type: 'weapon', id: 'heavy' }))).toBeNull()
+    expect(gearError(reducer(initialState, { type: 'weapon', id: 'heavy' }))).toBeNull()
   })
 })
 
 describe('detailsError', () => {
-  const picked = run({ type: 'details', patch: { birthsign: 1, coatColor: 2, coatPattern: 3, detail: 44 } })
+  const picked = run({ type: 'details', patch: { birthsign: 1, coatColour: 2, coatPattern: 3, detail: 44 } })
 
   it('wants every detail', () => {
     expect(detailsError(run({ type: 'name', name: 'Pip' }))).not.toBeNull()
@@ -63,10 +63,10 @@ describe('detailsError', () => {
 
   it('then wants a name', () => {
     expect(detailsError(picked)).toBe('Give your character a name')
-    expect(detailsError(reduce(picked, { type: 'name', name: '  ' }))).not.toBeNull()
+    expect(detailsError(reducer(picked, { type: 'name', name: '  ' }))).not.toBeNull()
   })
 
   it('passes with a name', () => {
-    expect(detailsError(reduce(picked, { type: 'name', name: 'Pip' }))).toBeNull()
+    expect(detailsError(reducer(picked, { type: 'name', name: 'Pip' }))).toBeNull()
   })
 })

@@ -1,44 +1,32 @@
 import { useReducer } from 'react'
 import type { BuilderProps } from '@forge/contract'
 import { Stepper, type Step } from '@forge/ui'
-import { attrsError, backgroundError, detailsError, gearError } from './rules/validate'
-import { initialState, reduce } from './rules/wizard'
+import './mausritter.css'
+import { attrsError, backgroundError, detailsError, gearError } from './rules/checks'
+import { initialState, reducer } from './state'
 import { AttributesStep } from './steps/AttributesStep'
 import { BackgroundStep } from './steps/BackgroundStep'
 import { DetailsStep } from './steps/DetailsStep'
 import { GearStep } from './steps/GearStep'
 import { toCharacter } from './toCharacter'
-import './mausritter.css'
 
 export default function Builder({ onComplete, onCancel }: BuilderProps) {
-  const [state, dispatch] = useReducer(reduce, initialState)
+  const [state, dispatch] = useReducer(reducer, initialState)
+  const props = { state, dispatch }
 
   const steps: Step[] = [
-    {
-      id: 'attributes',
-      title: 'Attributes',
-      error: attrsError(state),
-      content: <AttributesStep state={state} dispatch={dispatch} />,
-    },
-    {
-      id: 'background',
-      title: 'Background',
-      error: backgroundError(state),
-      content: <BackgroundStep state={state} dispatch={dispatch} />,
-    },
-    {
-      id: 'gear',
-      title: 'Gear',
-      error: gearError(state),
-      content: <GearStep state={state} dispatch={dispatch} />,
-    },
-    {
-      id: 'details',
-      title: 'Details and name',
-      error: detailsError(state),
-      content: <DetailsStep state={state} dispatch={dispatch} />,
-    },
+    { id: 'attributes', title: 'Attributes', error: attrsError(state), content: <AttributesStep {...props} /> },
+    { id: 'background', title: 'Background', error: backgroundError(state), content: <BackgroundStep {...props} /> },
+    { id: 'gear', title: 'Gear', error: gearError(state), content: <GearStep {...props} /> },
+    { id: 'details', title: 'Details and name', error: detailsError(state), content: <DetailsStep {...props} /> },
   ]
 
-  return <Stepper steps={steps} onCancel={onCancel} onFinish={() => onComplete(toCharacter(state))} />
+  return (
+    <Stepper
+      steps={steps}
+      onFinish={() => onComplete(toCharacter(state))}
+      onCancel={onCancel}
+      finishLabel="Create character"
+    />
+  )
 }

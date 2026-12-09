@@ -1,15 +1,14 @@
 import { newId, type Character, type SheetRow } from '@forge/contract'
-import { birthsigns, coatColors, coatPatterns, physicalDetails } from './data/details'
-import { findWeapon } from './data/weapons'
+import { BIRTHSIGNS, COAT_COLOURS, COAT_PATTERNS, PHYSICAL_DETAILS } from './data/details'
+import { weaponById } from './data/weapons'
 import { backgroundFor } from './rules/background'
-import { attrsOf, extraNames, type State } from './rules/wizard'
+import { attrsOf, extraNames } from './rules/extras'
+import type { State } from './state'
 
-function row(label: string, value: string): SheetRow {
-  return { label, value }
-}
+const row = (label: string, value: string): SheetRow => ({ label, value })
 
 export function toCharacter(state: State): Character {
-  const { hp, pips, weapon, birthsign, coatColor, coatPattern, detail } = state
+  const { hp, pips, weapon, birthsign, coatColour, coatPattern, detail } = state
   const attrs = attrsOf(state)
   if (
     !attrs ||
@@ -17,7 +16,7 @@ export function toCharacter(state: State): Character {
     pips === null ||
     !weapon ||
     birthsign === null ||
-    coatColor === null ||
+    coatColour === null ||
     coatPattern === null ||
     detail === null
   ) {
@@ -25,9 +24,8 @@ export function toCharacter(state: State): Character {
   }
 
   const background = backgroundFor(hp, pips)
-  const sign = birthsigns[birthsign - 1]
-  const chosen = findWeapon(weapon)
-  if (!chosen) throw new Error(`Unknown weapon: ${weapon}`)
+  const sign = BIRTHSIGNS[birthsign - 1]
+  const chosen = weaponById(weapon)
 
   return {
     id: newId(),
@@ -59,8 +57,8 @@ export function toCharacter(state: State): Character {
         rows: [
           row('Birthsign', sign.name),
           row('Disposition', sign.disposition),
-          row('Coat', `${coatColors[coatColor - 1]}, ${coatPatterns[coatPattern - 1].toLowerCase()}`),
-          row('Physical detail', physicalDetails[detail]),
+          row('Coat', `${COAT_COLOURS[coatColour - 1]}, ${COAT_PATTERNS[coatPattern - 1].toLowerCase()}`),
+          row('Physical detail', PHYSICAL_DETAILS[detail]),
         ],
       },
     ],

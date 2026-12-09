@@ -1,7 +1,7 @@
 export type Birthsign = { name: string; disposition: string }
 
 // Indexed by the d6 face minus one.
-export const birthsigns: Birthsign[] = [
+export const BIRTHSIGNS: Birthsign[] = [
   { name: 'Star', disposition: 'Brave / Reckless' },
   { name: 'Wheel', disposition: 'Industrious / Unimaginative' },
   { name: 'Acorn', disposition: 'Inquisitive / Stubborn' },
@@ -10,11 +10,11 @@ export const birthsigns: Birthsign[] = [
   { name: 'Mother', disposition: 'Nurturing / Worrying' },
 ]
 
-export const coatColors = ['Chocolate', 'Black', 'White', 'Tan', 'Grey', 'Blue']
+export const COAT_COLOURS = ['Chocolate', 'Black', 'White', 'Tan', 'Grey', 'Blue']
 
-export const coatPatterns = ['Solid', 'Brindle', 'Patchy', 'Banded', 'Marbled', 'Flecked']
+export const COAT_PATTERNS = ['Solid', 'Brindle', 'Patchy', 'Banded', 'Marbled', 'Flecked']
 
-export const physicalDetails: Record<number, string> = {
+export const PHYSICAL_DETAILS: Record<number, string> = {
   11: 'Scarred body',
   12: 'Corpulent body',
   13: 'Skeletal body',

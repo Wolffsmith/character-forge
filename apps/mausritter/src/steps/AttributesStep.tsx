@@ -1,9 +1,8 @@
-import type { Dispatch } from 'react'
-import { rollAttrs } from '../rules/attrs'
-import { attrsOf, type Action, type State, type Swap } from '../rules/wizard'
 import { Button, ChoiceGrid, Field } from '@forge/ui'
-
-type Props = { state: State; dispatch: Dispatch<Action> }
+import { rollAttrs } from '../rules/attrs'
+import { attrsOf } from '../rules/extras'
+import type { Swap } from '../state'
+import type { StepProps } from './props'
 
 const swapOptions = [
   { id: 'none', label: 'No swap' },
@@ -12,7 +11,7 @@ const swapOptions = [
   { id: 'dex-wil', label: 'DEX and WIL' },
 ]
 
-export function AttributesStep({ state, dispatch }: Props) {
+export function AttributesStep({ state, dispatch }: StepProps) {
   const attrs = attrsOf(state)
   const selected = state.swap ? state.swap.join('-') : 'none'
 
@@ -22,15 +21,15 @@ export function AttributesStep({ state, dispatch }: Props) {
   }
 
   return (
-    <div>
+    <>
       <Button onClick={() => dispatch({ type: 'attrs', attrs: rollAttrs() })}>
         {attrs ? 'Roll again' : 'Roll attributes'}
       </Button>
       {attrs && (
         <>
-          <dl className="mm-attrs">
+          <dl className="mausritter-attrs">
             {(['str', 'dex', 'wil'] as const).map((key) => (
-              <div className="mm-attr" key={key}>
+              <div className="mausritter-attr" key={key}>
                 <dt>{key.toUpperCase()}</dt>
                 <dd>{attrs[key]}</dd>
               </div>
@@ -41,6 +40,6 @@ export function AttributesStep({ state, dispatch }: Props) {
           </Field>
         </>
       )}
-    </div>
+    </>
   )
 }

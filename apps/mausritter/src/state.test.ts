@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import type { Attrs } from './attrs'
-import { attrsOf, extraNames, initialState, reduce, type Action, type State } from './wizard'
+import type { Attrs } from './rules/attrs'
+import { attrsOf, extraNames } from './rules/extras'
+import { initialState, reducer, type Action, type State } from './state'
 
 const low: Attrs = { str: 7, dex: 6, wil: 5 }
 const middling: Attrs = { str: 9, dex: 9, wil: 2 }
 const high: Attrs = { str: 11, dex: 7, wil: 12 }
 
 function run(...actions: Action[]): State {
-  return actions.reduce(reduce, initialState)
+  return actions.reduce(reducer, initialState)
 }
 
 describe('extra items', () => {
@@ -36,7 +37,7 @@ describe('changing attributes after the background', () => {
     const before = run({ type: 'attrs', attrs: low }, { type: 'extraRoll', hp: 2, pips: 5 })
     expect(extraNames(before)).toHaveLength(2)
 
-    const after = reduce(before, { type: 'attrs', attrs: high })
+    const after = reducer(before, { type: 'attrs', attrs: high })
     expect(extraNames(after)).toEqual([])
     expect(after.extraRoll).toBeNull()
     expect(after.extraPick).toBeNull()
@@ -48,7 +49,7 @@ describe('changing attributes after the background', () => {
       { type: 'extraRoll', hp: 2, pips: 5 },
       { type: 'extraPick', pick: 'A' },
     )
-    const after = reduce(before, { type: 'attrs', attrs: low })
+    const after = reducer(before, { type: 'attrs', attrs: low })
     expect(after.extraPick).toBeNull()
     expect(extraNames(after)).toEqual(['Hammer (Medium, d6/d8)', 'Metal file'])
   })
@@ -59,7 +60,7 @@ describe('changing attributes after the background', () => {
       { type: 'extraRoll', hp: 2, pips: 5 },
       { type: 'extraPick', pick: 'B' },
     )
-    const after = reduce(before, { type: 'attrs', attrs: { str: 8, dex: 4, wil: 4 } })
+    const after = reducer(before, { type: 'attrs', attrs: { str: 8, dex: 4, wil: 4 } })
     expect(after.extraRoll).toEqual({ hp: 2, pips: 5 })
     expect(after.extraPick).toBe('B')
   })
@@ -70,7 +71,7 @@ describe('changing attributes after the background', () => {
       { type: 'weapon', id: 'light' },
       { type: 'attrs', attrs: low },
     )
-    const after = reduce(before, { type: 'attrs', attrs: high })
+    const after = reducer(before, { type: 'attrs', attrs: high })
     expect([after.hp, after.pips, after.weapon]).toEqual([3, 6, 'light'])
   })
 })

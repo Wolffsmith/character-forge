@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { toCharacter } from './toCharacter'
-import { initialState, reduce, type Action } from './rules/wizard'
+import { initialState, reducer, type Action } from './state'
 
 function finished(...extra: Action[]) {
   const actions: Action[] = [
     { type: 'attrs', attrs: { str: 11, dex: 7, wil: 12 } },
     { type: 'vitals', hp: 3, pips: 6 },
     { type: 'weapon', id: 'medium' },
-    { type: 'details', patch: { birthsign: 1, coatColor: 2, coatPattern: 2, detail: 63 } },
+    { type: 'details', patch: { birthsign: 1, coatColour: 2, coatPattern: 2, detail: 63 } },
     { type: 'name', name: 'Pip' },
     ...extra,
   ]
-  return actions.reduce(reduce, initialState)
+  return actions.reduce(reducer, initialState)
 }
 
 function rows(character: ReturnType<typeof toCharacter>, title: string) {

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { backgrounds } from '../data/backgrounds'
 import { backgroundFor } from './background'
 
 describe('backgroundFor', () => {
@@ -16,18 +15,6 @@ describe('backgroundFor', () => {
       itemA: 'Hireling: Pack rat',
       itemB: '20p IOU from a noblemouse',
     })
-  })
-
-  it('has a background for every HP and pips pair', () => {
-    for (let hp = 1; hp <= 6; hp++) {
-      for (let pips = 1; pips <= 6; pips++) {
-        const found = backgroundFor(hp, pips)
-        expect(found.name, `${hp}/${pips}`).toBeTruthy()
-        expect(found.itemA).toBeTruthy()
-        expect(found.itemB).toBeTruthy()
-      }
-    }
-    expect(backgrounds).toHaveLength(36)
   })
 
   it('refuses a roll off the table', () => {

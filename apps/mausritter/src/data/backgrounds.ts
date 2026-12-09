@@ -7,7 +7,7 @@ export type Background = {
 }
 
 // One row per HP then pips: 1/1, 1/2 ... 1/6, 2/1 ... 6/6.
-const rows: [name: string, itemA: string, itemB: string][] = [
+const ROWS: [name: string, itemA: string, itemB: string][] = [
   ['Test subject', 'Spell: Magic missile', 'Lead coat (Heavy armour)'],
   ['Kitchen forager', 'Shield & jerkin (Light armour)', 'Cookpots'],
   ['Cage dweller', 'Spell: Be understood', 'Bottle of milk'],
@@ -46,7 +46,7 @@ const rows: [name: string, itemA: string, itemB: string][] = [
   ['Pauper noblemouse', 'Felt hat', 'Perfume'],
 ]
 
-export const backgrounds: Background[] = rows.map(([name, itemA, itemB], i) => ({
+export const BACKGROUNDS: Background[] = ROWS.map(([name, itemA, itemB], i) => ({
   hp: Math.floor(i / 6) + 1,
   pips: (i % 6) + 1,
   name,

@@ -1,5 +1,5 @@
-import { backgroundFor } from './background'
-import { extraItems, swapAttrs, type Attrs } from './attrs'
+import type { Attrs } from './rules/attrs'
+import { extraCount } from './rules/extras'
 
 export type Swap = [keyof Attrs, keyof Attrs]
 
@@ -12,13 +12,13 @@ export type State = {
   extraPick: 'A' | 'B' | null
   weapon: string | null
   birthsign: number | null
-  coatColor: number | null
+  coatColour: number | null
   coatPattern: number | null
   detail: number | null
   name: string
 }
 
-export type DetailPatch = Partial<Pick<State, 'birthsign' | 'coatColor' | 'coatPattern' | 'detail'>>
+export type DetailPatch = Partial<Pick<State, 'birthsign' | 'coatColour' | 'coatPattern' | 'detail'>>
 
 export type Action =
   | { type: 'attrs'; attrs: Attrs }
@@ -39,30 +39,10 @@ export const initialState: State = {
   extraPick: null,
   weapon: null,
   birthsign: null,
-  coatColor: null,
+  coatColour: null,
   coatPattern: null,
   detail: null,
   name: '',
-}
-
-export function attrsOf(state: State): Attrs | null {
-  if (!state.rolled) return null
-  return state.swap ? swapAttrs(state.rolled, state.swap[0], state.swap[1]) : state.rolled
-}
-
-export function extraCount(state: State): 0 | 1 | 2 {
-  const attrs = attrsOf(state)
-  return attrs ? extraItems(attrs) : 0
-}
-
-export function extraNames(state: State): string[] {
-  const count = extraCount(state)
-  if (count === 0 || !state.extraRoll) return []
-  const { itemA, itemB } = backgroundFor(state.extraRoll.hp, state.extraRoll.pips)
-  if (count === 2) return [itemA, itemB]
-  if (state.extraPick === 'A') return [itemA]
-  if (state.extraPick === 'B') return [itemB]
-  return []
 }
 
 // Whatever the attributes now allow: no extra roll at 0, no choosing at 2 (both are taken).
@@ -73,7 +53,7 @@ function dropIllegalExtras(state: State): State {
   return state
 }
 
-export function reduce(state: State, action: Action): State {
+export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'attrs':
       return dropIllegalExtras({ ...state, rolled: action.attrs, swap: null })
