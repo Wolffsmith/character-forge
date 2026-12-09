@@ -45,6 +45,22 @@ describe('saveCharacter', () => {
   })
 })
 
+describe('entries this version does not recognise', () => {
+  const unknown = { id: 'x', system: 'starfinder', name: 'Zed', createdAt: '', sections: [] }
+
+  it('survive a save', () => {
+    localStorage.setItem(KEY, JSON.stringify([unknown]))
+    saveCharacter(character('a'))
+    expect(JSON.parse(localStorage.getItem(KEY) ?? '[]')).toEqual([unknown, character('a')])
+  })
+
+  it('survive a delete', () => {
+    localStorage.setItem(KEY, JSON.stringify([unknown, character('a')]))
+    deleteCharacter('a')
+    expect(JSON.parse(localStorage.getItem(KEY) ?? '[]')).toEqual([unknown])
+  })
+})
+
 describe('deleteCharacter', () => {
   it('removes the entry with that id', () => {
     saveCharacter(character('a'))

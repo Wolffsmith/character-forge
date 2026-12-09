@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import type { Character } from '@forge/contract'
 import { Button, Sheet } from '@forge/ui'
 import { Home } from './Home'
@@ -16,22 +16,17 @@ export default function App() {
   const [view, setView] = useState<View>({ kind: 'home' })
   const [characters, setCharacters] = useState(loadCharacters)
   const [saveFailed, setSaveFailed] = useState(false)
-  const building = useRef(false)
 
   function startBuilding(system: SystemInfo) {
-    building.current = true
     setSaveFailed(false)
     setView({ kind: 'build', system })
   }
 
   function goHome() {
-    building.current = false
     setView({ kind: 'home' })
   }
 
   function finish(character: Character) {
-    if (!building.current) return
-    building.current = false
     try {
       saveCharacter(character)
       setSaveFailed(false)

@@ -1,7 +1,6 @@
-import type { Character, SheetSection, SystemId } from '@forge/contract'
+import { SYSTEM_IDS, type Character, type SheetSection, type SystemId } from '@forge/contract'
 
 const KEY = 'forge.characters.v1'
-const SYSTEMS: SystemId[] = ['dnd', 'cosmere', 'mausritter']
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -19,7 +18,7 @@ function isCharacter(value: unknown): value is Character {
     isRecord(value) &&
     typeof value.id === 'string' &&
     typeof value.system === 'string' &&
-    SYSTEMS.includes(value.system as SystemId) &&
+    SYSTEM_IDS.includes(value.system as SystemId) &&
     typeof value.name === 'string' &&
     typeof value.createdAt === 'string' &&
     Array.isArray(value.sections) &&
@@ -27,24 +26,32 @@ function isCharacter(value: unknown): value is Character {
   )
 }
 
-export function loadCharacters(): Character[] {
+// Entries this version does not recognise stay in storage, so writing never drops them.
+function readEntries(): unknown[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    return Array.isArray(parsed) ? parsed.filter(isCharacter) : []
+    return Array.isArray(parsed) ? parsed : []
   } catch {
     return []
   }
 }
 
-function write(characters: Character[]): void {
-  localStorage.setItem(KEY, JSON.stringify(characters))
+function write(entries: unknown[]): void {
+  localStorage.setItem(KEY, JSON.stringify(entries))
+}
+
+function withoutId(entries: unknown[], id: string): unknown[] {
+  return entries.filter((entry) => !(isCharacter(entry) && entry.id === id))
+}
+
+export function loadCharacters(): Character[] {
+  return readEntries().filter(isCharacter)
 }
 
 export function saveCharacter(character: Character): void {
-  const others = loadCharacters().filter((c) => c.id !== character.id)
-  write([...others, character])
+  write([...withoutId(readEntries(), character.id), character])
 }
 
 export function deleteCharacter(id: string): void {
-  write(loadCharacters().filter((c) => c.id !== id))
+  write(withoutId(readEntries(), id))
 }

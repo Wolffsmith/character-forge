@@ -1,4 +1,4 @@
-import type { BuilderProps, SystemId } from '@forge/contract'
+import { SYSTEM_NAMES, type BuilderProps, type SystemId } from '@forge/contract'
 import type { ComponentType } from 'react'
 
 export type SystemInfo = {
@@ -11,20 +11,20 @@ export type SystemInfo = {
 export const SYSTEMS: SystemInfo[] = [
   {
     id: 'dnd',
-    label: 'Dungeons & Dragons',
-    tagline: 'Classic heroic fantasy with classes, races and the d20.',
+    label: SYSTEM_NAMES.dnd,
+    tagline: 'SRD 5.2: class, background, species, level 1.',
     load: () => import('dnd/Builder'),
   },
   {
     id: 'cosmere',
-    label: 'Cosmere RPG',
-    tagline: 'Adventure on Roshar, with Surges and Orders of the Radiants.',
+    label: SYSTEM_NAMES.cosmere,
+    tagline: 'Origins, path, attributes, skills, talent and kit.',
     load: () => import('cosmere/Builder'),
   },
   {
     id: 'mausritter',
-    label: 'Mausritter',
-    tagline: 'Tiny mouse adventurers in a dangerous meadow.',
+    label: SYSTEM_NAMES.mausritter,
+    tagline: 'Attributes, background, gear and details for a new mouse.',
     load: () => import('mausritter/Builder'),
   },
 ]

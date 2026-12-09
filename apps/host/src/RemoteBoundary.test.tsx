@@ -10,6 +10,10 @@ function Hello() {
   return <p>Builder is ready</p>
 }
 
+function Broken(): never {
+  throw new Error('bad render')
+}
+
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
@@ -23,8 +27,21 @@ describe('RemoteBoundary', () => {
     const load = vi.fn().mockRejectedValue(new Error('network down'))
     render(<RemoteBoundary load={load} builderProps={builderProps} label="Cosmere" />)
 
-    expect(await screen.findByText('Could not load the Cosmere builder')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
+    await screen.findByText('Could not load the Cosmere builder')
+    screen.getByRole('button', { name: 'Retry' })
+  })
+
+  it('does not call a render error a load failure and offers a way back', async () => {
+    const onCancel = vi.fn()
+    const load = vi.fn().mockResolvedValue({ default: Broken })
+    render(<RemoteBoundary load={load} builderProps={{ ...builderProps, onCancel }} label="Cosmere" />)
+
+    await screen.findByText('The Cosmere builder stopped working')
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Back to start' }))
+
+    expect(onCancel).toHaveBeenCalledTimes(1)
   })
 
   it('calls load again when Retry is clicked', async () => {
@@ -36,7 +53,7 @@ describe('RemoteBoundary', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Retry' }))
 
-    expect(await screen.findByText('Builder is ready')).toBeTruthy()
+    await screen.findByText('Builder is ready')
     expect(load).toHaveBeenCalledTimes(2)
   })
 
@@ -44,6 +61,6 @@ describe('RemoteBoundary', () => {
     const load = vi.fn().mockResolvedValue({ default: Hello })
     render(<RemoteBoundary load={load} builderProps={builderProps} label="Mausritter" />)
 
-    expect(await screen.findByText('Builder is ready')).toBeTruthy()
+    await screen.findByText('Builder is ready')
   })
 })

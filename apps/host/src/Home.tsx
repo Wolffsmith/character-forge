@@ -1,4 +1,4 @@
-import type { Character } from '@forge/contract'
+import { SYSTEM_NAMES, type Character } from '@forge/contract'
 import { Button } from '@forge/ui'
 import { SYSTEMS } from './systems'
 import type { SystemInfo } from './systems'
@@ -37,9 +37,13 @@ export function Home({ characters, onStart, onOpen, onDelete }: HomeProps) {
               <li key={character.id} className="saved-item">
                 <span className="saved-name">{character.name}</span>
                 <span className="saved-system muted">
-                  {SYSTEMS.find((s) => s.id === character.system)?.label}
+                  {SYSTEM_NAMES[character.system]}
                 </span>
-                <Button variant="ghost" onClick={() => onOpen(character)}>
+                <Button
+                  variant="ghost"
+                  aria-label={`Open ${character.name}`}
+                  onClick={() => onOpen(character)}
+                >
                   Open
                 </Button>
                 <Button
