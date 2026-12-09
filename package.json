@@ -1,0 +1,11 @@
+{
+  "name": "character-forge",
+  "private": true,
+  "packageManager": "pnpm@9.12.3",
+  "scripts": {
+    "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "build:all": "pnpm --filter mausritter build && pnpm --filter cosmere build && pnpm --filter dnd build && pnpm --filter host build",
+    "deploy": "pnpm build:all"
+  }
+}
