@@ -6,6 +6,7 @@ import { withZephyr } from 'zephyr-rsbuild-plugin'
 export default defineConfig({
   server: { port: 3001 },
   dev: { assetPrefix: true },
+  output: { assetPrefix: 'auto' },
   html: { title: 'Dungeons & Dragons builder' },
   plugins: [
     pluginReact(),
