@@ -1,4 +1,4 @@
-import { ChoiceGrid, Field } from '@forge/ui'
+import { ChoiceGrid, Field } from 'ui/kit'
 import { backgroundById } from '../data/backgrounds'
 import { classById } from '../data/classes'
 import { speciesById } from '../data/species'

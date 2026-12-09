@@ -1,4 +1,4 @@
-import { ChoiceGrid, Field } from '@forge/ui'
+import { ChoiceGrid, Field } from 'ui/kit'
 import { WEAPONS } from '../data/weapons'
 import { backgroundFor } from '../rules/background'
 import { extraNames } from '../rules/extras'

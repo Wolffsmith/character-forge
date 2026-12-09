@@ -1,4 +1,4 @@
-import { Field } from '@forge/ui'
+import { Field } from 'ui/kit'
 import type { TextField } from '../state'
 import type { StepProps } from './props'
 

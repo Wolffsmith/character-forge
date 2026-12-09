@@ -1,7 +1,6 @@
 import { useState, type ComponentType } from 'react'
 import type { BuilderProps, Character } from '@forge/contract'
 import { Sheet } from './Sheet'
-import './base.css'
 
 type HarnessProps = {
   title: string

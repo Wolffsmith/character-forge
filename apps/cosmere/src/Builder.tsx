@@ -1,6 +1,6 @@
 import { useReducer } from 'react'
 import type { BuilderProps } from '@forge/contract'
-import { Stepper, type Step } from '@forge/ui'
+import { Stepper, type Step } from 'ui/kit'
 import './cosmere.css'
 import { attributeError } from './rules/attributes'
 import {

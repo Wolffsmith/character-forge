@@ -1,3 +1,4 @@
+import './base.css'
 import './ui.css'
 
 export { Button } from './Button'

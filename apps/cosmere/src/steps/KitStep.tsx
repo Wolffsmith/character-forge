@@ -1,5 +1,5 @@
 import { rollDice } from '@forge/contract'
-import { Button, ChoiceGrid, Field } from '@forge/ui'
+import { Button, ChoiceGrid, Field } from 'ui/kit'
 import { KITS, diceLabel, kitById, type KitId } from '../data/kits'
 import { kitExpertiseClash } from '../rules/kit'
 import type { StepProps } from './props'

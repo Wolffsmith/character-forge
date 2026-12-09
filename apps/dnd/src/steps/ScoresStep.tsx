@@ -1,5 +1,5 @@
 import { signed } from '@forge/contract'
-import { ChoiceGrid, Field, NumberStepper, type Choice } from '@forge/ui'
+import { ChoiceGrid, Field, NumberStepper, type Choice } from 'ui/kit'
 import { ABILITIES, type AbilityId, type Scores } from '../data/abilities'
 import { modifier, POINT_BUDGET, pointBuyCost, STANDARD_ARRAY } from '../rules/abilities'
 import { finalScores, type ScoreMethod } from '../state'

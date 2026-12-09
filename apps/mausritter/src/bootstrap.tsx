@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { SYSTEM_NAMES } from '@forge/contract'
-import { Harness } from '@forge/ui'
+import { Harness } from 'ui/kit'
 import Builder from './Builder'
 
 const root = document.getElementById('root')

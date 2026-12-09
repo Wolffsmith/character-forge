@@ -1,4 +1,4 @@
-import { Button, ChoiceGrid, Field } from '@forge/ui'
+import { Button, ChoiceGrid, Field } from 'ui/kit'
 import { rollAttrs } from '../rules/attrs'
 import { attrsOf } from '../rules/extras'
 import type { Swap } from '../state'

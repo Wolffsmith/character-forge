@@ -14,11 +14,11 @@ export default defineConfig({
         dnd: 'dnd@http://localhost:3001/remoteEntry.js',
         cosmere: 'cosmere@http://localhost:3002/remoteEntry.js',
         mausritter: 'mausritter@http://localhost:3003/remoteEntry.js',
+        ui: 'ui@http://localhost:3004/remoteEntry.js',
       },
       shared: {
         react: { singleton: true },
         'react-dom': { singleton: true },
-        '@forge/ui': { singleton: true, requiredVersion: false },
         '@forge/contract': { singleton: true, requiredVersion: false },
       },
       dts: false,

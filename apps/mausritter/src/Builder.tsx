@@ -1,6 +1,6 @@
 import { useReducer } from 'react'
 import type { BuilderProps } from '@forge/contract'
-import { Stepper, type Step } from '@forge/ui'
+import { Stepper, type Step } from 'ui/kit'
 import './mausritter.css'
 import { attrsError, backgroundError, detailsError, gearError } from './rules/checks'
 import { initialState, reducer } from './state'

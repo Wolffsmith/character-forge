@@ -1,4 +1,4 @@
-import { NumberStepper } from '@forge/ui'
+import { NumberStepper } from 'ui/kit'
 import { ATTRIBUTES } from '../data/attributes'
 import { ATTRIBUTE_MAX, ATTRIBUTE_POINTS, attributePointsLeft, derive } from '../rules/attributes'
 import { liftingKg, movementM, recoveryDie, sensesM } from '../rules/tables'

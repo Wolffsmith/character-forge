@@ -1,6 +1,6 @@
 import { useReducer } from 'react'
 import { nameError, type BuilderProps } from '@forge/contract'
-import { Stepper, type Step } from '@forge/ui'
+import { Stepper, type Step } from 'ui/kit'
 import './dnd.css'
 import { backgroundError, classError, scoresError, skillsError, speciesError } from './rules/checks'
 import { initialState, reducer } from './state'

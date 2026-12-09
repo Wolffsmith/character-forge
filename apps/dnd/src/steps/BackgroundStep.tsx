@@ -1,4 +1,4 @@
-import { ChoiceGrid, Field, type Choice } from '@forge/ui'
+import { ChoiceGrid, Field, type Choice } from 'ui/kit'
 import { abilityById, type AbilityId, type Scores } from '../data/abilities'
 import { BACKGROUNDS, backgroundById } from '../data/backgrounds'
 import type { IncreaseMode } from '../state'

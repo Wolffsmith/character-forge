@@ -9,6 +9,6 @@
     "dev": "pnpm -r --parallel --filter './apps/*' dev",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "build:all": "pnpm --filter mausritter build && pnpm --filter cosmere build && pnpm --filter dnd build && pnpm --filter host build"
+    "build:all": "pnpm --filter ui build && pnpm --filter mausritter build && pnpm --filter cosmere build && pnpm --filter dnd build && pnpm --filter host build"
   }
 }

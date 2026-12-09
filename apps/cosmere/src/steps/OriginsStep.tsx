@@ -1,4 +1,4 @@
-import { ChoiceGrid, Field } from '@forge/ui'
+import { ChoiceGrid, Field } from 'ui/kit'
 import { ANCESTRIES, CULTURES, CULTURES_PER_CHARACTER, LISTENER, type AncestryId } from '../data/origins'
 import type { StepProps } from './props'
 

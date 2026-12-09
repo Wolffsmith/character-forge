@@ -1,4 +1,4 @@
-import { ChoiceGrid, type Choice } from '@forge/ui'
+import { ChoiceGrid, type Choice } from 'ui/kit'
 import { abilityById } from '../data/abilities'
 import { CLASSES } from '../data/classes'
 import type { StepProps } from './props'

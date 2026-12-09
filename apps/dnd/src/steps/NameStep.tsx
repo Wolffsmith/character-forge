@@ -1,4 +1,4 @@
-import { Field, SheetSection } from '@forge/ui'
+import { Field, SheetSection } from 'ui/kit'
 import { firstError } from '../rules/checks'
 import { sheetSections } from '../toCharacter'
 import type { StepProps } from './props'

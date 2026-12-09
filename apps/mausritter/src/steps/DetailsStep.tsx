@@ -1,5 +1,5 @@
 import { rollDie } from '@forge/contract'
-import { Button, Field } from '@forge/ui'
+import { Button, Field } from 'ui/kit'
 import { BIRTHSIGNS, COAT_COLOURS, COAT_PATTERNS, PHYSICAL_DETAILS } from '../data/details'
 import type { DetailPatch } from '../state'
 import type { StepProps } from './props'

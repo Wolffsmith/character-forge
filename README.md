@@ -17,8 +17,8 @@ apps/host         shell: system picker, saved characters, sheet view      :3000
 apps/dnd          remote, exposes ./Builder                               :3001
 apps/cosmere      remote, exposes ./Builder                               :3002
 apps/mausritter   remote, exposes ./Builder                               :3003
+apps/ui           remote, exposes ./kit (stepper, fields, sheet, styles)  :3004
 packages/contract shared types and dice helpers
-packages/ui       stepper, form fields, sheet
 ```
 
 The host knows nothing about any game. Each remote exposes one component with the same props:
@@ -32,6 +32,8 @@ type BuilderProps = {
 
 A remote runs its own wizard, owns its rules and data, and hands back a `Character` whose sections are already formatted for display. The host stores it in `localStorage` and renders it with a generic sheet. That is the whole contract, and it is why a system can be changed and redeployed without touching the host.
 
+The UI kit is a remote too. The host and the three builders all import `ui/kit`, so the components and the stylesheet are downloaded once, from one deployment, and a change to the kit reaches every app without rebuilding any of them. For types and for the unit tests the same `ui/kit` specifier resolves to the workspace package; only the bundler treats it as a remote.
+
 If a remote fails to load, the host says so and offers a retry; the other systems keep working.
 
 ## Running it
@@ -40,10 +42,14 @@ Node 22+ and pnpm.
 
 ```bash
 pnpm install
-pnpm dev          # all four apps
+pnpm dev          # all five apps
 ```
 
-Or one remote on its own, which is how I worked on them most of the time. Each remote has a small harness page that mounts its builder and prints the finished sheet:
+Or one builder on its own, which is how I worked on them most of the time. Each one has a small harness page that mounts its builder and prints the finished sheet. It needs the kit running next to it:
+
+```bash
+pnpm --filter ui dev
+```
 
 ```bash
 pnpm --filter mausritter dev
@@ -70,11 +76,14 @@ The host does not hard-code where its remotes live. In development the `remotes`
 "zephyr:dependencies": {
   "dnd": "workspace:*",
   "cosmere": "workspace:*",
-  "mausritter": "workspace:*"
+  "mausritter": "workspace:*",
+  "ui": "workspace:*"
 }
 ```
 
-Because the host resolves remotes at build time, the remotes have to exist first. `pnpm build:all` builds the three remotes and then the host, in that order.
+Each builder declares `ui` the same way. Because an app resolves its remotes at build time, they have to exist first. `pnpm build:all` builds the kit, the three builders and then the host, in that order.
+
+`workspace:*` resolves to the remote's build for the current git branch, so a feature branch gets its own set of apps wired to each other, and `main` keeps its own. After the first deploy the order stops mattering: redeploying one remote is enough, and the host picks it up on the next page load.
 
 ## What is not here
 

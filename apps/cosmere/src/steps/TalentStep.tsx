@@ -1,4 +1,4 @@
-import { ChoiceGrid, Field } from '@forge/ui'
+import { ChoiceGrid, Field } from 'ui/kit'
 import { CHANGE_FORM, FORMS_TALENTS } from '../data/origins'
 import { PATHS, pathById } from '../data/paths'
 import type { StepProps } from './props'

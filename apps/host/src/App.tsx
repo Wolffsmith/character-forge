@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Character } from '@forge/contract'
-import { Button, Sheet } from '@forge/ui'
+import { Button, Sheet } from 'ui/kit'
 import { Home } from './Home'
 import { RemoteBoundary } from './RemoteBoundary'
 import { deleteCharacter, loadCharacters, saveCharacter } from './storage'

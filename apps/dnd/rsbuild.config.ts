@@ -14,10 +14,10 @@ export default defineConfig({
       name: 'dnd',
       filename: 'remoteEntry.js',
       exposes: { './Builder': './src/Builder.tsx' },
+      remotes: { ui: 'ui@http://localhost:3004/remoteEntry.js' },
       shared: {
         react: { singleton: true },
         'react-dom': { singleton: true },
-        '@forge/ui': { singleton: true, requiredVersion: false },
         '@forge/contract': { singleton: true, requiredVersion: false },
       },
       dts: false,

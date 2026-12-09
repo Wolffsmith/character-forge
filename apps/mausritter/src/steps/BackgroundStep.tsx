@@ -1,5 +1,5 @@
 import { rollDie } from '@forge/contract'
-import { Button, ChoiceGrid, Field } from '@forge/ui'
+import { Button, ChoiceGrid, Field } from 'ui/kit'
 import { backgroundFor } from '../rules/background'
 import { extraCount } from '../rules/extras'
 import type { StepProps } from './props'

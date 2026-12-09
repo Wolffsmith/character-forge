@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useMemo, useState } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 import type { BuilderProps } from '@forge/contract'
-import { Button } from '@forge/ui'
+import { Button } from 'ui/kit'
 
 type Loader = () => Promise<{ default: ComponentType<BuilderProps> }>
 

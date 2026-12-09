@@ -1,5 +1,5 @@
 import { SYSTEM_NAMES, type Character } from '@forge/contract'
-import { Button } from '@forge/ui'
+import { Button } from 'ui/kit'
 import { SYSTEMS } from './systems'
 import type { SystemInfo } from './systems'
 

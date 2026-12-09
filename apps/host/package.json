@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@forge/contract": "workspace:*",
-    "@forge/ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -27,12 +26,14 @@
     "@types/react-dom": "^19.3.0",
     "jsdom": "^26.1.0",
     "typescript": "^5.9.3",
+    "ui": "workspace:*",
     "vitest": "^3.2.7",
     "zephyr-rsbuild-plugin": "^1.10.0"
   },
   "zephyr:dependencies": {
     "dnd": "workspace:*",
     "cosmere": "workspace:*",
-    "mausritter": "workspace:*"
+    "mausritter": "workspace:*",
+    "ui": "workspace:*"
   }
 }

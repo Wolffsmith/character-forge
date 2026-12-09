@@ -1,5 +1,5 @@
 import { signed } from '@forge/contract'
-import { Field, NumberStepper } from '@forge/ui'
+import { Field, NumberStepper } from 'ui/kit'
 import { attributeShort } from '../data/attributes'
 import { EXPERTISE_IDEAS } from '../data/origins'
 import { pathById } from '../data/paths'
